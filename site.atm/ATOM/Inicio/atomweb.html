@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça a ATOM Web Solutions: desenvolvimento de sites profissionais e experiências digitais responsivas.">
+    <title>ATOM Technologies — ATOM Web Solutions</title>
+    <link rel="stylesheet" href="web.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/processo-3d.css">
+</head>
+<body>
+    <header>
+        <a href="front-end.html" aria-label="ATOM — Início">
+            <img src="assets/WhatsApp 29_11_2026 00_23_18.png" alt="Logotipo ATOM">
+        </a>
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a class="s1" href="front-end.html">Início</a></li>
+                <li><a class="s1" href="sobrenos.html">Sobre nós</a></li>
+                <li><a class="s1 active" href="atomweb.html" aria-current="page">ATOM Web Solutions</a></li>
+                <li><a class="s1" href="nstec.html">Tecnologia</a></li>
+                <li><a class="s1" href="proj.html">Projetos</a></li>
+                <li><a class="s1" href="cont.html">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section3" id="atom-web-solutions">
+            <p class="eyebrow">ATOM Web Solutions</p>
+            <h1 class="atmws">Sites profissionais. <span>Experiências digitais.</span></h1>
+            <p class="tt1ws">Tecnologia que transforma ideias em soluções para a web.</p>
+            <p class="tt2ws">A ATOM Web Solutions é a divisão da ATOM dedicada à criação e ao desenvolvimento de sites. Planejamos experiências digitais responsivas, alinhadas aos objetivos de cada projeto.</p>
+
+            <div class="divtxtws">
+                <article>
+                    <h2>O que fazemos</h2>
+                    <p>Desenvolvemos sites institucionais e empresariais, landing pages, portfólios profissionais e projetos personalizados. O trabalho inclui estrutura, interface web e adaptação para diferentes dispositivos.</p>
+                </article>
+                <article>
+                    <h2>Como funciona</h2>
+                    <p>Cada projeto começa com a compreensão dos objetivos e do público. Em seguida, organizamos o conteúdo, desenhamos a experiência, desenvolvemos o site e validamos o resultado antes da entrega.</p>
+                </article>
+            </div>
+
+            <div class="btwalg">
+                <h2>Etapas de criação</h2>
+                <p class="etapas-intro">Selecione uma etapa para conhecer o processo de desenvolvimento.</p>
+                <div class="processo-3d" id="processo-3d" aria-label="Etapas interativas do desenvolvimento de sites">
+                    <div class="etapas-lista" id="etapas-lista" role="tablist" aria-label="Etapas do projeto"></div>
+                    <div class="etapas-cena" id="etapas-cena">
+                        <article class="etapa-painel" id="etapa-painel" role="tabpanel" aria-live="polite">
+                            <span class="etapa-selo" id="etapa-selo">ETAPA 01</span>
+                            <div class="etapa-conteudo">
+                                <h3 id="etapa-titulo">Entendimento da ideia</h3>
+                                <p id="etapa-descricao">Necessidades, objetivos e expectativas.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="etapas-controles">
+                        <button type="button" class="etapas-seta" id="etapa-anterior" aria-label="Etapa anterior">Anterior</button>
+                        <span id="etapa-contador" aria-live="polite">Etapa 1 de 5</span>
+                        <button type="button" class="etapas-seta" id="etapa-proxima" aria-label="Próxima etapa">Próxima</button>
+                    </div>
+                </div>
+            </div>
+            <div class="divbttws">
+                <a class="btt3" href="cont.html">Solicitar um projeto</a>
+                <a class="btt4" href="atomweb-platform.html">Conhecer a plataforma ATOM Web</a>
+            </div>
+        </section>
+    </main>
+    <script src="script.js"></script>
+    <script src="scripts/settings.js" defer></script>
+    <script src="scripts/etapas-3d.js" defer></script>
+</body>
+</html>
