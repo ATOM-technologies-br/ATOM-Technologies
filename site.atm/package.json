@@ -1,9 +1,0 @@
-{
-  "name": "atom-site",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Site estático ATOM com API serverless e Supabase",
-  "engines": {
-    "node": ">=20"
-  }
-}
