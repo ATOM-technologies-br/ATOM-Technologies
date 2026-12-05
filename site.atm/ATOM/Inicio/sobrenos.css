@@ -1,0 +1,457 @@
+/* CONFIGURAÇÕES GERAIS */
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body{
+    min-height: 100%;
+    background-color: #000;
+}
+
+body {
+    background: #000 url("assets/background-atom-celular.png") center top / cover no-repeat;
+    background-attachment: fixed;
+    color: white;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 3%;
+}
+
+p {
+    opacity: .8;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 24px;
+    background: #000;
+    z-index: 99;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 15px;
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+header img {
+    width: 44px;
+    height: auto;
+    border-radius: 2vh;
+}
+
+header ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: transparent;
+}
+
+header li {
+    white-space: nowrap;
+}
+
+header .s1 {
+    display: block;
+    font: inherit;
+    color: #fff;
+    text-decoration: none;
+    background: transparent;
+    border: 0;
+    padding: 10px 16px;
+    border-radius: 30px;
+    opacity: .8;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+header .s1:visited {
+    color: #fff;
+}
+
+header .s1:hover,
+header .s1.active {
+    background: rgba(255, 255, 255, .12);
+    opacity: 1;
+}
+
+/* BOTÕES DO MENU */
+
+.s1 {
+    background: transparent;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 30px;
+    opacity: .8;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.s1 a {
+    color: white;
+    text-decoration: none;
+    font-size: inherit;
+}
+
+.s1:hover {
+    background-color: rgba(255,255,255,.12);
+    opacity: 1;
+}
+
+/* ANIMAÇÕES */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .8s ease, transform .8s ease;
+    transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* SOBRE NÓS */
+
+.ss2 {
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.sobreN2 {
+    display: flex;
+    align-items: center;
+    color: white;
+    flex-direction: column;
+    
+}
+
+
+/* TÍTULOS */
+
+.tt1 {
+    font-size: 64px;
+    max-width: 900px;
+    line-height: 1.05;
+    font-weight: 700;
+    text-align: left;
+    margin: 0 auto 5px;
+    margin-left: 270px;
+    opacity: 1;
+}
+
+.sobreNos .tt2 {
+    font-size: 20px;
+    max-width: 650px;
+    line-height: 1.7;
+    font-weight: 400;
+    text-align: left;
+    margin: 25px auto;
+    margin-left: 270px;
+    margin-top: 0;
+    opacity: 0.6;
+}
+
+.sobreNos .tituloSc {
+    font-size: 20px;
+    max-width: 650px;
+    line-height: 1.7;
+    font-weight: 400;
+    text-align: left;
+    margin: 0 auto;
+    margin-left: 270px;
+    opacity: .6;
+    font-family: "Cormorant Garamond";
+    opacity: .6;
+}
+
+/* CARDS */
+
+.branco {
+    background-color: rgba(255,255,255,.1);
+    border-radius: 20px;
+}
+
+.divCards {
+    display: flex;
+    gap: 12px;
+    width: 70%;
+    margin: 30px auto;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 32px 20px;
+}
+
+.card img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.card h3 {
+    margin: 20px 0 0;
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.card p {
+    margin: 0;
+    text-align: left;
+    line-height: 1.5;
+    opacity: .6;
+}
+
+/* QUEM SOMOS */
+
+.sobreNos .ss2 .sobreN2 .quemS {
+    font-size: 20px;
+    max-width: 650px;
+    line-height: 1.7;
+    font-weight: 400;
+    text-align: left;
+    margin: 0 auto;
+    margin-left: -580px;
+    opacity: .6;
+    font-family: "Cormorant Garamond";
+}
+
+.sobreN2 .quemSP {
+    font-size: 30px;
+    max-width: 400px;
+    line-height: 1.7;
+    font-weight: 500;
+    text-align: left;
+    margin: 0 auto;
+    margin-left: -580px;
+    opacity: 1;
+
+}
+
+/* NOMES E DESCRIÇÕES */
+
+.pname,
+.pname2,
+.pp1 {
+    font-size: 20px;
+    max-width: 650px;
+    line-height: 1.7;
+    font-weight: 400;
+    text-align: left;
+    margin-left: auto;
+    margin-right: -620px;
+    opacity: .6;
+    font-family: "Cormorant Garamond";
+    margin-top: 10px;
+}
+
+.pname {
+    margin-top: -200px;
+}
+
+.pname2 {
+    margin-top: 1px;
+}
+
+.pp1 {
+    margin-top: 1px;
+    opacity: 1;
+}
+
+.divname {
+    display: flex;
+    flex-direction: column;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    header {
+        font-size: 14px;
+        padding: 12px 20px;
+    }
+
+    .tt1,
+    .tt2,
+    .tituloSc {
+        margin-left: 0;
+        max-width: 100%;
+    }
+
+    .tt1 {
+        font-size: 48px;
+    }
+
+    .divCards {
+        width: 90%;
+    }
+
+    .sobreN2 .quemS,
+    .sobreN2 .quemSP {
+        margin-left: 0;
+    }
+
+    .pname,
+    .pname2,
+    .pp1 {
+        margin-right: 0;
+    }
+
+    .pname {
+        margin-top: 16px;
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 768px) {
+
+    header {
+        font-size: 13px;
+        padding: 8px 10px;
+        gap: 4px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    header > a img {
+        width: 34px;
+    }
+
+    header nav {
+        width: 100%;
+    }
+
+    header ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 2px 4px;
+    }
+
+    .s1 {
+        padding: 6px 7px;
+        font-size: 11px;
+    }
+
+    .s1 a {
+        font-size: 12px;
+    }
+
+    section {
+        padding: 40px 20px;
+    }
+
+    .tt1 {
+        font-size: 36px;
+        line-height: 1.1;
+        margin: 0 0 12px;
+        max-width: 100%;
+    }
+
+    .tt2,
+    .tituloSc {
+        font-size: 16px;
+        line-height: 1.6;
+        margin: 0 0 20px;
+        max-width: 100%;
+    }
+
+    .ss2,
+    .sobreN2 {
+        align-items: flex-start;
+    }
+
+    .quemS {
+        font-size: 16px;
+        margin: 0 0 12px;
+        max-width: 100%;
+    }
+
+    .quemSP {
+        font-size: 22px;
+        line-height: 1.5;
+        margin: 0 0 16px;
+        max-width: 100%;
+    }
+
+    .pname,
+    .pname2,
+    .pp1 {
+        font-size: 16px;
+        margin: 0 0 8px;
+        max-width: 100%;
+    }
+
+    .divname {
+        width: 100%;
+        margin-top: 16px;
+    }
+
+    .divCards {
+        flex-direction: column;
+        width: 100%;
+        gap: 16px;
+        margin: 20px 0;
+    }
+
+    .card {
+        padding: 24px 16px;
+    }
+
+    .card h3 {
+        font-size: 20px;
+        margin-top: 12px;
+    }
+
+    .card img {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* CELULARES PEQUENOS */
+
+@media (max-width: 400px) {
+
+    .tt1 {
+        font-size: 30px;
+    }
+
+    .quemSP {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+    body {
+        background-attachment: scroll;
+    }
+}
