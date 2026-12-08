@@ -576,7 +576,6 @@ async function handleAuth(req, ctx, path, body) {
         const email = validateEmail(body.email);
         const password = validatePassword(body.password);
         if (body.website) return { status: 201, body: { verification_required: true } };
-        await rateLimit(req, `signup:${email}`, 5, 3600);
         const result = await supabase(authPath(`/signup?redirect_to=${encodeURIComponent(redirectUrl())}`), {
             method: "POST",
             body: { email, password, data: { name } }
@@ -689,7 +688,6 @@ async function handleAuth(req, ctx, path, body) {
 
     if (path === "/api/auth/resend-verification" && req.method === "POST") {
         const email = validateEmail(body.email);
-        await rateLimit(req, `resend:${email}`, 5, 3600);
         try {
             await supabase(authPath(`/resend?redirect_to=${encodeURIComponent(redirectUrl())}`), {
                 method: "POST",
