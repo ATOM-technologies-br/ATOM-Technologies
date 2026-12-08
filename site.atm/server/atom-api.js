@@ -203,6 +203,17 @@ async function supabase(path, { method = "GET", token, body, admin = false, pref
         }
     }
     if (!response.ok) {
+        if (path.startsWith("/auth/v1/signup")) {
+            const safeDetails = result && typeof result === "object" ? {
+                code: typeof result.code === "string" ? result.code : undefined,
+                error: typeof result.error === "string" ? result.error : undefined,
+                message: typeof result.msg === "string" ? result.msg : (typeof result.message === "string" ? result.message : undefined)
+            } : undefined;
+            console.error("[ATOM signup] Supabase rejected signup", {
+                status: response.status,
+                details: safeDetails
+            });
+        }
         const status = response.status === 401 || response.status === 403
             ? response.status
             : response.status >= 500 ? 502 : response.status;
