@@ -432,14 +432,14 @@ async function rateLimit(req, key, maxAttempts, windowSeconds) {
     const [scope, ...identityParts] = key.split(":");
     const identity = identityParts.join(":");
     const address = ipHash(req);
-    const limits = new Set([
+    const limits = [
         `ip:${scope}:${address}`,
         `identity:${scope}:${identity}`,
         `pair:${scope}:${identity}:${address}`
-    ]);
-    for (const limitKey of limits) {
+    ];
+    const results = await Promise.all(limits.map(limitKey => {
         const digest = createHmac("sha256", cookieSecret).update(limitKey).digest("hex");
-        const result = await supabase("/rest/v1/rpc/check_rate_limit", {
+        return supabase("/rest/v1/rpc/check_rate_limit", {
             method: "POST",
             admin: true,
             body: {
@@ -448,7 +448,9 @@ async function rateLimit(req, key, maxAttempts, windowSeconds) {
                 p_window_seconds: windowSeconds
             }
         });
-        if (result !== true) throw new ApiError(429, "Muitas tentativas. Aguarde antes de tentar novamente.");
+    }));
+    if (results.some(result => result !== true)) {
+        throw new ApiError(429, "Muitas tentativas. Aguarde antes de tentar novamente.");
     }
 }
 
