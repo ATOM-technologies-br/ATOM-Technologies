@@ -1,0 +1,54 @@
+/* ATOM — cabeçalho global com efeito de vidro */
+html { scroll-padding-top: 92px; }
+body { --atom-header-height: 76px; }
+html body header,
+html body header.atom-header {
+  position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important;
+  z-index: 9999 !important; width: 100% !important; min-height: 68px;
+  display: flex !important; align-items: center !important; justify-content: space-between !important;
+  gap: 24px; padding: 10px clamp(18px, 5vw, 72px) !important;
+  background: rgba(10, 12, 16, .48) !important;
+  -webkit-backdrop-filter: saturate(165%) blur(18px) !important;
+  backdrop-filter: saturate(165%) blur(18px) !important;
+  border-bottom: 1px solid rgba(255,255,255,.13) !important;
+  box-shadow: 0 8px 30px rgba(0,0,0,.10);
+  transition: background .25s ease, box-shadow .25s ease, border-color .25s ease;
+  font-family: Poppins, Arial, sans-serif !important;
+}
+html body header > a:first-child { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+html body header img { width: 42px !important; height: 42px !important; object-fit:contain; }
+html body header nav { display:flex; align-items:center; }
+html body header nav ul { display:flex; align-items:center; justify-content:flex-end; gap: clamp(2px, .5vw, 9px); margin:0; padding:0; list-style:none; }
+html body header nav a,
+html body header .s1,
+html body header nav button {
+  display:inline-flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,.88) !important; text-decoration:none !important;
+  background:transparent; border:1px solid transparent; border-radius:999px;
+  padding:10px clamp(9px, 1.15vw, 16px); font:500 13px/1.2 Poppins,Arial,sans-serif;
+  white-space:nowrap; transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+html body header nav a:hover,
+html body header nav a.active,
+html body header .s1:hover,
+html body header .s1.active,
+html body header nav a[aria-current="page"] {
+  color:#fff !important; background:rgba(255,255,255,.13) !important;
+  border-color:rgba(255,255,255,.12);
+}
+@media (max-width: 900px) {
+ html body header, html body header.atom-header { gap:12px; padding:9px 14px !important; }
+ html body header nav ul { gap:2px; }
+ html body header nav a, html body header .s1, html body header nav button { font-size:11px; padding:9px 8px; }
+}
+@media (max-width: 680px) {
+ html body header, html body header.atom-header { min-height:62px; flex-wrap:nowrap; gap:8px; padding:8px 10px !important; }
+ html body header > a:first-child img, html body header img { width:34px !important; height:34px !important; }
+ html body header nav { flex:1 1 auto; min-width:0; overflow-x:auto; scrollbar-width:none; }
+ html body header nav::-webkit-scrollbar { display:none; }
+ html body header nav ul { flex-wrap:nowrap; justify-content:flex-start; width:max-content; }
+ html body header nav a, html body header .s1, html body header nav button { font-size:10px; padding:8px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html body header, html body header * { transition:none !important; }
+}
