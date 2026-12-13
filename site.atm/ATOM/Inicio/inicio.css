@@ -891,3 +891,26 @@ html body .home-about {
         transition: none !important;
     }
 }
+
+
+/* Correção definitiva: hover do header sem fundo branco */
+html body header nav a:hover,
+html body header nav a:focus-visible,
+html body header nav a.active,
+html body header nav a[aria-current="page"],
+html body header .s1:hover,
+html body header .s1:focus-visible,
+html body header .s1.active,
+html body header nav ul li a.s1:hover,
+html body header nav ul li a.s1.active {
+    color: #fff !important;
+    background: rgba(12, 16, 23, .88) !important;
+    border-color: rgba(184, 204, 230, .38) !important;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255,255,255,.08) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(135%) !important;
+    backdrop-filter: blur(16px) saturate(135%) !important;
+}
+html body header nav a:visited,
+html body header nav ul li a.s1:visited {
+    color: rgba(255,255,255,.9) !important;
+}
