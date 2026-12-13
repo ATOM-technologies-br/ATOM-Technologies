@@ -674,3 +674,12 @@ html, body, button, input, textarea, select {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* Ícones dos cards sem o retângulo branco do arquivo JPG */
+.sobreNos .card img {
+    background: transparent;
+    filter: invert(1);
+    mix-blend-mode: screen;
+    object-fit: contain;
+}
