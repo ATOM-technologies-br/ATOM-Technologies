@@ -914,3 +914,14 @@ html body header nav a:visited,
 html body header nav ul li a.s1:visited {
     color: rgba(255,255,255,.9) !important;
 }
+
+
+/* Mais espaçamento entre as letras do slogan principal */
+html body .section1 .inicio > h2 {
+    letter-spacing: .025em !important;
+}
+@media (max-width: 680px) {
+    html body .section1 .inicio > h2 {
+        letter-spacing: .012em !important;
+    }
+}
