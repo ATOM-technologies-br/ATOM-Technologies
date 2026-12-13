@@ -643,3 +643,131 @@ header .s1 { padding: clamp(7px, .8vw, 11px) clamp(8px, 1.15vw, 16px); font-size
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* ALINHAMENTO EDITORIAL — páginas internas ATOM */
+html body .section3 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    padding: clamp(126px, 13vh, 158px) clamp(22px, 7vw, 110px) 88px;
+}
+html body .section3 > * {
+    width: 100%;
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+html body .section3 > .eyebrow,
+html body .section3 > .atmws,
+html body .section3 > .tt1ws,
+html body .section3 > .tt2ws {
+    max-width: 900px;
+}
+html body .section3 > .eyebrow { margin-bottom: 16px; }
+html body .section3 > .atmws {
+    margin-top: 0;
+    margin-bottom: 0;
+    line-height: 1.08;
+    text-wrap: balance;
+}
+html body .section3 > .tt1ws {
+    margin-top: 22px;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+html body .section3 > .tt2ws {
+    margin-top: 14px;
+    margin-bottom: 0;
+    line-height: 1.9;
+    text-wrap: pretty;
+}
+html body .standard-section {
+    width: 100%;
+    max-width: 1120px;
+    margin: 64px auto 0;
+    padding: 34px 0 0;
+    border-top: 1px solid rgba(255,255,255,.16);
+}
+html body .standard-section > h2 {
+    margin: 0 0 28px;
+    text-align: left;
+    text-wrap: balance;
+}
+html body .standard-section > p {
+    max-width: 760px;
+    margin: 0;
+    text-align: left;
+    line-height: 1.9;
+}
+html body .standard-grid {
+    width: 100%;
+    align-items: start;
+    gap: clamp(20px, 3vw, 38px);
+}
+html body .standard-grid article {
+    min-width: 0;
+    padding: 20px 0 0;
+    text-align: left;
+}
+html body .standard-grid h3,
+html body .standard-grid p {
+    text-align: left;
+}
+html body .standard-grid p {
+    line-height: 1.85;
+    text-wrap: pretty;
+}
+html body .standard-link {
+    align-self: flex-start;
+    margin: 30px 0 0;
+}
+html body .site-footer {
+    width: 100%;
+    max-width: 1120px;
+    margin: 72px auto 0;
+    text-align: left;
+}
+html body .divtxtws,
+html body .ws-diferenciais,
+html body .btwalg,
+html body .divbttws {
+    width: 100%;
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+}
+html body .divtxtws article,
+html body .ws-diferenciais-grid article {
+    text-align: left;
+}
+html body .divtxtws p,
+html body .ws-diferenciais p {
+    max-width: 680px;
+    line-height: 1.9;
+    text-wrap: pretty;
+}
+html body .ws-diferenciais > h2 {
+    max-width: 760px;
+    text-wrap: balance;
+}
+html body .etapas-intro {
+    margin: 0 0 28px;
+    text-align: left;
+}
+@media (max-width: 760px) {
+    html body .section3 {
+        padding: 142px 20px 64px;
+    }
+    html body .standard-section {
+        margin-top: 46px;
+        padding-top: 26px;
+    }
+    html body .standard-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    html body .site-footer { margin-top: 52px; }
+}
