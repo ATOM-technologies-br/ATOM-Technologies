@@ -592,3 +592,54 @@ body { min-height: 100vh; }
     .divbttws { flex-direction: column; align-items: stretch; }
     .divbttws a { width: 100%; }
 }
+
+
+/* RESPONSIVIDADE FLUIDA — ATOM Web Solutions */
+*, *::before, *::after { box-sizing: border-box; }
+img, video, canvas, svg { max-width: 100%; }
+.section3 { padding-inline: clamp(18px, 6vw, 96px); }
+.section3 > * { min-width: 0; }
+.atmws { font-size: clamp(2.35rem, 6.1vw, 5rem); overflow-wrap: anywhere; }
+.tt1ws { font-size: clamp(1.1rem, 2.2vw, 1.7rem); }
+.tt2ws, .divtxtws p, .ws-diferenciais p { font-size: clamp(.88rem, 1.15vw, 1rem); }
+.divtxtws { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ws-diferenciais-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.divbttws a { max-width: 100%; text-align: center; }
+header { gap: clamp(10px, 2vw, 28px); }
+header nav { min-width: 0; }
+header ul { flex-wrap: wrap; justify-content: flex-end; }
+header .s1 { padding: clamp(7px, .8vw, 11px) clamp(8px, 1.15vw, 16px); font-size: clamp(10px, .9vw, 14px); }
+
+@media (min-width: 1500px) {
+  .section3 { padding-top: 160px; }
+  .section3 > *, .divtxtws, .ws-diferenciais, .btwalg, .divbttws { max-width: 1240px; }
+}
+@media (max-width: 1024px) {
+  header { padding: 10px 16px; }
+  header ul { gap: 2px; }
+  header .s1 { padding: 7px 9px; }
+  .section3 { padding-top: 132px; }
+  .divtxtws { gap: 30px; }
+}
+@media (max-width: 760px) {
+  header { position: absolute; justify-content: center; padding: 10px 12px; }
+  header nav { width: 100%; }
+  header ul { justify-content: center; gap: 3px; }
+  header .s1 { font-size: 11px; padding: 7px 9px; }
+  .section3 { padding: 150px 20px 58px; }
+  .divtxtws, .ws-diferenciais-grid { grid-template-columns: 1fr; }
+  .divtxtws { gap: 24px; margin-block: 48px; }
+  .ws-diferenciais { padding: 30px clamp(18px, 5vw, 28px); }
+}
+@media (max-width: 430px) {
+  header > a img { width: 30px; }
+  header ul { gap: 2px; }
+  header .s1 { padding: 6px 7px; font-size: 10px; }
+  .section3 { padding: 142px 16px 48px; }
+  .atmws { font-size: clamp(2.1rem, 10vw, 2.8rem); }
+  .ws-diferenciais { border-radius: 17px; }
+  .divbttws a { width: 100%; padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
