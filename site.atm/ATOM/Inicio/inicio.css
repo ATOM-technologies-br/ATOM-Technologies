@@ -500,3 +500,25 @@ p {
             url(assets/background.png) !important;
     }
 }
+
+
+/* Header em grafite/preto — aplicado somente à página inicial */
+html body header nav ul li a.s1,
+html body header nav a,
+html body header .s1 {
+    color: #e5e7eb !important;
+    background: rgba(20, 22, 25, .76) !important;
+    border: 1px solid rgba(190, 195, 202, .20) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(115%) !important;
+    backdrop-filter: blur(14px) saturate(115%) !important;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, .24) !important;
+}
+html body header nav ul li a.s1:hover,
+html body header nav ul li a.s1.active,
+html body header nav a[aria-current="page"],
+html body header .s1:hover,
+html body header .s1.active {
+    color: #fff !important;
+    background: rgba(75, 79, 85, .88) !important;
+    border-color: rgba(220, 224, 230, .34) !important;
+}
