@@ -196,3 +196,164 @@
         animation: none;
     }
 }
+
+
+/* PROCESSO 3D — visual orbital, profundidade e movimento controlado */
+.processo-3d {
+    max-width: 1120px;
+    margin: 30px auto 0;
+}
+.etapas-lista {
+    max-width: 760px;
+    margin: 0 auto 26px;
+    gap: 9px;
+}
+.etapa-tab {
+    position: relative;
+    min-height: 42px;
+    border-color: rgba(255,255,255,.15);
+    background: rgba(255,255,255,.035);
+    color: rgba(255,255,255,.64);
+    font-size: 12px;
+    letter-spacing: .08em;
+}
+.etapa-tab[aria-selected="true"] {
+    color: #080a0d;
+    background: #f4f6f9;
+    border-color: #f4f6f9;
+    box-shadow: 0 5px 24px rgba(220,232,248,.16);
+}
+.etapas-cena {
+    position: relative;
+    isolation: isolate;
+    padding: 30px clamp(8px, 3vw, 34px);
+    perspective: 1400px;
+}
+.etapas-cena::before,
+.etapas-cena::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border: 1px solid rgba(174,196,224,.18);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+}
+.etapas-cena::before {
+    width: min(76%, 760px);
+    height: 150px;
+    top: 50%;
+    left: 12%;
+    box-shadow: 0 0 45px rgba(115,151,196,.07), inset 0 0 34px rgba(115,151,196,.045);
+}
+.etapas-cena::after {
+    width: min(62%, 600px);
+    height: 105px;
+    top: 50%;
+    left: 20%;
+    transform: rotate(22deg);
+    border-color: rgba(220,230,245,.12);
+}
+.etapa-painel {
+    overflow: hidden;
+    min-height: 340px;
+    align-items: center;
+    padding: clamp(28px, 5vw, 62px);
+    border-radius: 28px;
+    border-color: rgba(204,220,242,.22);
+    background:
+        radial-gradient(circle at 78% 48%, rgba(125,157,198,.22), transparent 26%),
+        radial-gradient(circle at 88% 18%, rgba(255,255,255,.08), transparent 24%),
+        linear-gradient(135deg, rgba(24,30,39,.97), rgba(5,7,11,.98) 70%);
+    box-shadow: 0 32px 90px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.12);
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateZ(0);
+    transform-style: preserve-3d;
+}
+.etapa-painel::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    right: 9%;
+    top: 50%;
+    border: 1px solid rgba(214,229,249,.35);
+    border-radius: 50%;
+    transform: translate3d(0,-50%,-12px) rotateX(68deg) rotateZ(-24deg);
+    box-shadow: 0 0 28px rgba(153,190,235,.12), inset 0 0 24px rgba(153,190,235,.08);
+}
+.etapa-painel::after {
+    content: "";
+    position: absolute;
+    width: 138px;
+    height: 138px;
+    right: calc(9% + 46px);
+    top: 50%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 32% 27%, #f7fbff 0, #b7c9df 8%, #647b99 28%, #26374d 58%, #0b111a 78%);
+    box-shadow: 0 0 42px rgba(149,188,232,.3), inset -15px -18px 28px rgba(0,0,0,.5), inset 8px 8px 18px rgba(255,255,255,.2);
+    transform: translate3d(0,-50%,34px);
+}
+.etapa-selo {
+    border-color: rgba(219,232,249,.32);
+    background: rgba(255,255,255,.045);
+    color: #dce7f5;
+    font-size: 10px;
+    letter-spacing: .18em;
+}
+.etapa-conteudo {
+    max-width: 570px;
+    margin: 0 auto 0 0;
+    padding-right: 22%;
+}
+.etapa-conteudo h3 {
+    font-size: clamp(28px, 4vw, 46px);
+    font-weight: 500;
+    letter-spacing: -.045em;
+}
+.etapa-conteudo p {
+    font-size: 14px;
+    line-height: 1.85;
+}
+.etapas-controles {
+    max-width: 1040px;
+    margin: 16px auto 0;
+}
+.etapas-seta {
+    min-width: 112px;
+    border-color: rgba(255,255,255,.24);
+    background: rgba(255,255,255,.045);
+}
+.etapas-seta:hover {
+    color: #080a0d;
+    background: #fff;
+}
+@media (max-width: 680px) {
+    .etapas-cena { padding: 20px 0; }
+    .etapas-cena::before { width: 82%; height: 100px; left: 9%; top: 66%; }
+    .etapas-cena::after { width: 70%; height: 76px; left: 15%; top: 66%; }
+    .etapa-painel {
+        min-height: 370px;
+        gap: 22px;
+        padding: 24px;
+        justify-content: flex-start;
+    }
+    .etapa-painel::before {
+        width: 145px; height: 145px;
+        right: 10%; top: auto; bottom: 20px;
+        transform: rotateX(68deg) rotateZ(-24deg);
+    }
+    .etapa-painel::after {
+        width: 86px; height: 86px;
+        right: calc(10% + 30px); top: auto; bottom: 46px;
+        transform: none;
+    }
+    .etapa-conteudo { padding-right: 0; margin: 0; }
+    .etapa-conteudo h3 { font-size: 29px; }
+    .etapa-conteudo p { font-size: 13px; max-width: 90%; }
+    .etapas-controles { gap: 8px; }
+    .etapas-seta { min-width: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .etapa-painel { transform: none !important; }
+}
