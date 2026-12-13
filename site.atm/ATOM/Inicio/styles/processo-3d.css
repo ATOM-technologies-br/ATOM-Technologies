@@ -439,3 +439,38 @@
         backdrop-filter: blur(24px) saturate(170%) !important;
     }
 }
+
+
+/* AJUSTE VISUAL FORTE: vidro fosco claramente perceptível */
+.etapas-cena {
+    border-radius: 34px;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgba(111,151,202,.19), transparent 66%),
+      radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.07), transparent 42%);
+}
+.etapa-painel {
+    background:
+      linear-gradient(125deg,
+        rgba(255,255,255,.24) 0%,
+        rgba(190,213,242,.10) 18%,
+        rgba(115,145,181,.055) 48%,
+        rgba(255,255,255,.12) 100%) !important;
+    background-color: rgba(17, 27, 42, .12) !important;
+    -webkit-backdrop-filter: blur(34px) saturate(190%) !important;
+    backdrop-filter: blur(34px) saturate(190%) !important;
+    border: 1px solid rgba(235,245,255,.62) !important;
+    box-shadow:
+      0 26px 80px rgba(0,0,0,.24),
+      inset 0 1px 0 rgba(255,255,255,.62),
+      inset 0 0 34px rgba(206,226,250,.075),
+      0 0 42px rgba(155,190,232,.13) !important;
+}
+.etapa-painel .etapa-selo {
+    background: rgba(255,255,255,.16) !important;
+    border-color: rgba(255,255,255,.52) !important;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .etapa-painel {
+      background: linear-gradient(135deg, rgba(75,91,112,.88), rgba(25,35,49,.88)) !important;
+    }
+}
