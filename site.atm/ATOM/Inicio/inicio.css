@@ -473,3 +473,32 @@ html body .home-about {
         background-position: center top;
     }
 }
+
+
+/* Fundo do Início igual ao da página Sobre Nós */
+html,
+body {
+    min-height: 100%;
+    background-color: #000;
+}
+
+body {
+    min-height: 100vh;
+    background-image: url("assets/background-atom-celular.png");
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+body .section1,
+body .home-about {
+    background: transparent;
+}
+
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+}
