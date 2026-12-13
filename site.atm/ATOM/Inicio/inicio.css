@@ -26,13 +26,14 @@ header {
     left: 0;
     width: 100%;
     box-sizing: border-box;
-    padding: 12px 24px;
-    background: #000;
+    padding: 14px max(24px, calc((100vw - 1000px) / 2));
+    background: transparent;
     z-index: 99;
     font-family: "Poppins", Arial, sans-serif;
-    font-size: 15px;
-    -webkit-backdrop-filter: blur(20px);
-    backdrop-filter: blur(20px);
+    font-size: 14px;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: background .25s ease;
 }
 
 header img {
