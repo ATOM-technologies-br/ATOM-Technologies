@@ -438,3 +438,38 @@ html body header .s1.active {
 }
 
 
+
+
+/* Identidade visual compartilhada com as demais páginas da ATOM */
+html,
+html body {
+    min-height: 100%;
+    background-color: #000;
+}
+
+html body {
+    background: #000 url("assets/background-atom-celular.png") center top / cover no-repeat;
+    background-attachment: fixed;
+    color: #fff;
+}
+
+html body .section1 {
+    background: transparent;
+    color: #fff;
+}
+
+html body .section1 h2 {
+    color: #fff;
+}
+
+html body .home-about {
+    background: transparent;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    html body {
+        background-attachment: scroll;
+        background-position: center top;
+    }
+}
