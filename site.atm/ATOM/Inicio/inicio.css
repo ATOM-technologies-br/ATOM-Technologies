@@ -156,18 +156,13 @@ section {
 }
 
 .section1 {
-    /* Fundo claro e minimalista: substitui a imagem antiga, que ficava desproporcional */
-    background:
-        radial-gradient(ellipse at 78% 24%, rgba(198, 216, 242, .48) 0%, rgba(198, 216, 242, 0) 38%),
-        radial-gradient(ellipse at 12% 82%, rgba(220, 226, 235, .58) 0%, rgba(220, 226, 235, 0) 42%),
-        linear-gradient(135deg, #fbfcfd 0%, #f1f3f6 52%, #e9edf2 100%);
     background-size: cover;
     background-position: center;
-    background-attachment: scroll;
-    min-height: 680px;
+    background-image: url(assets/background.png);
+    background-attachment: fixed;
     height: 44vw;
     justify-content: center;
-    color: #111418;
+    color: black;
 }
 
 .section1 h2 {
@@ -443,19 +438,3 @@ html body header .s1.active {
 }
 
 
-/* Ajustes do fundo do hero em telas menores */
-@media (max-width: 1024px) {
-    .section1 {
-        background-attachment: scroll;
-        background-position: center;
-    }
-}
-
-@media (max-width: 768px) {
-    .section1 {
-        min-height: 100svh;
-        background:
-            radial-gradient(ellipse at 82% 18%, rgba(198, 216, 242, .42) 0%, rgba(198, 216, 242, 0) 42%),
-            linear-gradient(155deg, #fbfcfd 0%, #eef1f5 100%);
-    }
-}
