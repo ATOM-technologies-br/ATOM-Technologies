@@ -10,13 +10,13 @@ function showNotice(message, type) {
     authNotice.style.display = "block";
 }
 
-function setActiveTab(tabId) {
-    document.querySelectorAll("[data-oauth-provider]").forEach(button => {
+document.querySelectorAll("[data-oauth-provider]").forEach(button => {
     button.addEventListener("click", async () => {
         const provider = button.dataset.oauthProvider;
-        const originalLabel = button.querySelector("span").textContent;
+        const label = button.querySelector("span");
+        const originalLabel = label.textContent;
         button.disabled = true;
-        button.querySelector("span").textContent = "Conectando…";
+        label.textContent = "Conectando…";
         try {
             const response = await fetch(`/api/auth/oauth?provider=${encodeURIComponent(provider)}`, {
                 credentials: "same-origin",
@@ -30,12 +30,13 @@ function setActiveTab(tabId) {
         } catch (error) {
             showNotice(error.message, "error");
             button.disabled = false;
-            button.querySelector("span").textContent = originalLabel;
+            label.textContent = originalLabel;
         }
     });
 });
 
-authTabs.forEach(tab => {
+function setActiveTab(tabId) {
+    authTabs.forEach(tab => {
         const active = tab.dataset.tab === tabId;
         tab.classList.toggle("active", active);
         tab.setAttribute("aria-selected", String(active));
