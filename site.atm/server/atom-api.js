@@ -582,6 +582,33 @@ async function verifyCurrentPassword(req, session, password) {
 }
 
 async function handleAuth(req, ctx, path, body) {
+    if (path === "/api/auth/oauth" && req.method === "GET") {
+        const provider = new URL(req.url || "/", "http://localhost").searchParams.get("provider") || "";
+        const allowedProviders = new Set(["google", "apple", "facebook"]);
+        if (!allowedProviders.has(provider)) throw new ApiError(400, "Provedor de acesso inválido.");
+        const settings = config();
+        if (!settings.siteUrl) throw new ApiError(503, "Configure ATOM_SITE_URL antes de ativar o acesso social.");
+        const redirectTo = redirectUrl();
+        const authorizeUrl = new URL(authPath("/authorize"), settings.url);
+        authorizeUrl.searchParams.set("provider", provider);
+        authorizeUrl.searchParams.set("redirect_to", redirectTo);
+        let response;
+        try {
+            response = await fetch(authorizeUrl.toString(), {
+                method: "GET",
+                headers: { apikey: settings.anonKey },
+                redirect: "manual"
+            });
+        } catch {
+            throw new ApiError(502, "Não foi possível conectar ao provedor de acesso.");
+        }
+        const destination = response.headers.get("location");
+        if (![301, 302, 303, 307, 308].includes(response.status) || !destination) {
+            throw new ApiError(503, "Este provedor ainda não está ativado na configuração de autenticação da ATOM.");
+        }
+        return { body: { url: destination } };
+    }
+
     if (path === "/api/auth/signup" && req.method === "POST") {
         const name = safeText(body.name, "Nome", 2, 120);
         const email = validateEmail(body.email);
