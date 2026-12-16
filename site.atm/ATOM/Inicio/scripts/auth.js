@@ -11,7 +11,31 @@ function showNotice(message, type) {
 }
 
 function setActiveTab(tabId) {
-    authTabs.forEach(tab => {
+    document.querySelectorAll("[data-oauth-provider]").forEach(button => {
+    button.addEventListener("click", async () => {
+        const provider = button.dataset.oauthProvider;
+        const originalLabel = button.querySelector("span").textContent;
+        button.disabled = true;
+        button.querySelector("span").textContent = "Conectando…";
+        try {
+            const response = await fetch(`/api/auth/oauth?provider=${encodeURIComponent(provider)}`, {
+                credentials: "same-origin",
+                cache: "no-store"
+            });
+            const result = await response.json();
+            if (!response.ok || !result.url) {
+                throw new Error(result.error || "Não foi possível iniciar o acesso social.");
+            }
+            location.assign(result.url);
+        } catch (error) {
+            showNotice(error.message, "error");
+            button.disabled = false;
+            button.querySelector("span").textContent = originalLabel;
+        }
+    });
+});
+
+authTabs.forEach(tab => {
         const active = tab.dataset.tab === tabId;
         tab.classList.toggle("active", active);
         tab.setAttribute("aria-selected", String(active));
