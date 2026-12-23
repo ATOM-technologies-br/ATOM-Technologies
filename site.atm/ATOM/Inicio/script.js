@@ -3,6 +3,31 @@
   const home = document.body.classList.contains("atom-home");
 
   if (home) {
+    const intro = document.getElementById("atom-brand-intro");
+    const mark = intro?.querySelector(".intro-wordmark");
+    const target = document.querySelector(".atom-site-header .atom-brand img");
+    const caption = intro?.querySelector(".intro-caption");
+    const reduceIntro = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (intro && mark && target && !reduceIntro) {
+      const start = mark.getBoundingClientRect();
+      const end = target.getBoundingClientRect();
+      const dx = end.left + end.width / 2 - (start.left + start.width / 2);
+      const dy = end.top + end.height / 2 - (start.top + start.height / 2);
+      const scale = Math.min(end.width / start.width, end.height / start.height);
+      caption?.animate([{opacity:0,transform:"translateY(8px)"},{opacity:1,transform:"translateY(0)",offset:.35},{opacity:0,transform:"translateY(-5px)"}],{duration:1050,easing:"cubic-bezier(.22,1,.36,1)"});
+      mark.animate([{transform:"translate(0,0) scale(1)",opacity:1},{transform:`translate(${dx}px,${dy}px) scale(${scale})`,opacity:.96}],{duration:1250,delay:350,easing:"cubic-bezier(.22,1,.36,1)",fill:"forwards"}).finished.then(()=>{
+        document.body.classList.remove("is-intro-pending");
+        document.body.classList.add("is-intro-complete");
+        intro.remove();
+      }).catch(()=>{intro.remove();document.body.classList.remove("is-intro-pending");document.body.classList.add("is-intro-complete");});
+    } else {
+      intro?.remove();
+      document.body.classList.remove("is-intro-pending");
+      document.body.classList.add("is-intro-complete");
+    }
+  }
+
+  if (home) {
     const reveal = document.querySelectorAll("[data-reveal]");
     if (reduceMotion || !("IntersectionObserver" in window)) {
       reveal.forEach(el => el.classList.add("is-revealed"));
