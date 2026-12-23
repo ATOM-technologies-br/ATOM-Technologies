@@ -788,3 +788,33 @@ body { background-image:radial-gradient(ellipse at 80% 0%,rgba(42,62,101,.2),tra
 .atom-page-footer nav a:hover { color:#D6A84B; }
 .atom-page-footer>span { grid-column:1/-1; font-size:9px; letter-spacing:.1em; }
 @media(max-width:760px) { .atom-page-footer { grid-template-columns:1fr auto; } .atom-page-footer p,.atom-page-footer nav,.atom-page-footer>span { grid-column:1/-1; } }
+
+
+/* IMAGE FRAMING FIX — preserve the full artwork instead of cropping it */
+html body .sobreNos .divCards .card img{
+  display:block!important;
+  width:100%!important;
+  height:clamp(150px,17vw,205px)!important;
+  max-width:100%!important;
+  margin:0 0 16px!important;
+  padding:20px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:1px solid rgba(214,168,75,.18)!important;
+  border-radius:3px!important;
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(82,106,141,.22),rgba(14,20,32,.72) 68%),
+    linear-gradient(145deg,rgba(255,255,255,.035),rgba(255,255,255,.008))!important;
+  filter:grayscale(1) brightness(.88) contrast(1.04)!important;
+  mix-blend-mode:normal!important;
+  opacity:.92!important;
+}
+html body .sobreNos .divCards .card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+}
+html body .sobreNos .divCards .card h2{margin-top:8px!important}
+@media(max-width:760px){
+  html body .sobreNos .divCards .card img{height:190px!important;padding:24px!important}
+}
