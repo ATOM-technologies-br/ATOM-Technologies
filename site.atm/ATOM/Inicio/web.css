@@ -877,3 +877,22 @@ main { min-height:100vh; }
   .reveal,.reveal.active { opacity:1; transform:none; transition:none; }
   *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+.atom-page-footer {
+  display:grid !important; grid-template-columns:auto 1fr auto; align-items:center; gap:18px 28px;
+  max-width:none !important; margin:76px 0 0 !important; padding:28px 0 0 !important;
+  border-top:1px solid var(--atom-line) !important; color:rgba(242,239,232,.5) !important;
+}
+.atom-page-footer .footer-wordmark { color:var(--atom-sand); font:600 22px "Space Grotesk",sans-serif; letter-spacing:-.08em; text-decoration:none; }
+.atom-page-footer .footer-wordmark span { color:var(--atom-gold); font:9px Inter,sans-serif; vertical-align:top; }
+.atom-page-footer p { margin:0; color:rgba(242,239,232,.52); font-size:10px; }
+.atom-page-footer nav { display:flex; flex-wrap:wrap; gap:16px; }
+.atom-page-footer nav a { color:rgba(242,239,232,.58); font-size:10px; text-decoration:none; }
+.atom-page-footer nav a:hover { color:var(--atom-gold); }
+.atom-page-footer>span { grid-column:1/-1; font-size:9px; letter-spacing:.1em; }
+@media(max-width:760px) {
+ .atom-page-footer { grid-template-columns:1fr auto; gap:14px; }
+ .atom-page-footer p { grid-column:1/-1; grid-row:2; }
+ .atom-page-footer nav { grid-column:1/-1; grid-row:3; gap:14px; }
+ .atom-page-footer>span { grid-column:1/-1; grid-row:4; }
+}
