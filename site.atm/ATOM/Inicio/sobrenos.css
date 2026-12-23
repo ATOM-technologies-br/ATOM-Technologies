@@ -746,3 +746,35 @@ html body .sobreNos .pp1 {
 @media (max-width: 768px) {
     html body .sobreNos .divname { max-width: 100%; }
 }
+
+
+/* ATOM — Sobre nós: composição institucional editorial */
+html,body { background:#0A1224 !important; color:#F2EFE8; font-family:Inter,Arial,sans-serif !important; }
+body { background-image:radial-gradient(ellipse at 80% 0%,rgba(42,62,101,.2),transparent 42%) !important; background-attachment:scroll !important; }
+.sobreNos { padding:clamp(128px,15vh,168px) clamp(22px,8vw,124px) 100px !important; }
+.sobreNos .ss2 { max-width:1120px !important; padding:0 !important; }
+.sobreNos .tituloSc,.sobreNos .quemS { color:#D6A84B !important; font:600 10px/1.4 Inter,Arial,sans-serif !important; letter-spacing:.2em !important; }
+.sobreNos .tt1 { max-width:920px !important; color:#F2EFE8 !important; font:500 clamp(46px,7vw,86px)/.99 "Space Grotesk",sans-serif !important; letter-spacing:-.075em !important; }
+.sobreNos .tt2 { max-width:700px !important; color:rgba(242,239,232,.68) !important; font:400 15px/1.9 Inter,Arial,sans-serif !important; }
+.sobreNos .divCards { grid-template-columns:1.15fr .9fr 1fr !important; gap:clamp(16px,2.5vw,30px) !important; margin:66px 0 94px !important; }
+.sobreNos .card,.sobreNos .card.branco {
+  min-height:220px; padding:26px 0 !important; border:0 !important; border-top:1px solid rgba(242,239,232,.2) !important;
+  border-radius:0 !important; background:transparent !important;
+}
+.sobreNos .card img { width:34px !important; height:34px !important; margin-bottom:12px; filter:grayscale(1) brightness(0) saturate(100%) invert(76%) sepia(35%) saturate(600%) hue-rotate(3deg) !important; opacity:.9; }
+.sobreNos .card h2 { color:#F2EFE8; font:500 24px "Space Grotesk",sans-serif !important; }
+.sobreNos .card p { color:rgba(242,239,232,.62) !important; font:400 13px/1.85 Inter,Arial,sans-serif !important; }
+.sobreNos .sobreN2 { margin:0 0 18px !important; }
+.sobreNos .sobreN2 .quemSP { max-width:780px !important; color:#F2EFE8; font:500 clamp(30px,4.5vw,54px)/1.08 "Space Grotesk",sans-serif !important; letter-spacing:-.055em; }
+.sobreNos .divname { max-width:760px !important; margin-left:auto !important; padding-top:22px; border-top:1px solid rgba(242,239,232,.16); }
+.sobreNos .pname,.sobreNos .pname2,.sobreNos .pp1 { color:rgba(242,239,232,.66) !important; font:400 14px/1.9 Inter,Arial,sans-serif !important; }
+.sobreNos .pp1 { color:#D6A84B !important; }
+@media(max-width:760px) {
+ .sobreNos { padding:120px 22px 70px !important; }
+ .sobreNos .tt1 { font-size:clamp(42px,11vw,62px) !important; }
+ .sobreNos .divCards { grid-template-columns:1fr !important; margin:44px 0 66px !important; gap:12px !important; }
+ .sobreNos .card { min-height:0; padding:22px 0 !important; }
+ .sobreNos .sobreN2 .quemSP { font-size:32px !important; }
+ .sobreNos .divname { margin:0 !important; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
