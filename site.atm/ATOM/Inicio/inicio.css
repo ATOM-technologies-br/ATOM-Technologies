@@ -173,3 +173,28 @@ body.atom-home main { overflow: clip; }
   html { scroll-behavior: auto; }
   *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Motion pass — one shared easing, no staggered or artificial delays. */
+.atom-home .section-reveal {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 560ms cubic-bezier(.22,1,.36,1),
+    transform 560ms cubic-bezier(.22,1,.36,1);
+}
+.atom-home .section-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0,0,0);
+}
+.atom-home .atom-stage {
+  transition: transform 420ms cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .atom-home .section-reveal,
+  .atom-home .section-reveal.is-visible,
+  .atom-home .atom-stage {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
