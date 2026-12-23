@@ -56,7 +56,7 @@ body.atom-home main { overflow: clip; }
 .text-link:hover,.underlined-link:hover { color: var(--gold); }
 .hero-index { display: flex; gap: 30px; margin-top: 86px; color: rgba(242,239,232,.38); font-size: 9px; letter-spacing: .15em; }
 .hero-art { --pointer-x: 0; --pointer-y: 0; position: relative; min-height: 520px; display: grid; place-items: center; perspective: 900px; }
-.atom-stage { position: relative; width: min(100%,570px); aspect-ratio: 1; display: grid; place-items: center; transform: rotateX(calc(var(--pointer-y)*1deg)) rotateY(calc(var(--pointer-x)*1deg)); transition: transform .6s var(--ease); }
+.atom-stage { position: relative; width: min(100%,570px); aspect-ratio: 1; display: grid; place-items: center; transform: rotateX(var(--pointer-y, 0deg)) rotateY(var(--pointer-x, 0deg)); transition: transform .6s var(--ease); }
 .atom-mark { position: relative; z-index: 2; width: 100%; overflow: visible; filter: drop-shadow(0 22px 55px rgba(214,168,75,.12)); }
 .atom-halo { position: absolute; width: 68%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle,rgba(214,168,75,.15),rgba(214,168,75,.035) 42%,transparent 72%); filter: blur(12px); }
 .art-ring { position: absolute; border: 1px solid rgba(214,168,75,.12); border-radius: 50%; }
