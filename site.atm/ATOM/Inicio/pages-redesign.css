@@ -1,0 +1,54 @@
+
+:root{--atom-ink:#111318;--atom-paper:#F1F0EC;--atom-blue:#526A8D;--atom-gold:#C6A96B;--atom-ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+body:not(.atom-home){background:var(--atom-ink)!important;color:var(--atom-paper)!important;font-family:Inter,Arial,sans-serif!important}
+body:not(.atom-home) .section3,body:not(.atom-home) .sobreNos{min-height:100vh!important;padding:clamp(130px,15vh,190px) clamp(22px,9vw,140px) 110px!important;background:radial-gradient(ellipse at 84% 8%,rgba(82,106,141,.23),transparent 34%),linear-gradient(145deg,#111318 0%,#171c25 58%,#111318 100%)!important;background-attachment:scroll!important;position:relative;isolation:isolate}
+body:not(.atom-home) .section3:before,body:not(.atom-home) .sobreNos:before{content:"";position:absolute;z-index:-1;top:105px;right:8vw;width:min(28vw,380px);aspect-ratio:1;border:1px solid rgba(198,169,107,.19);border-radius:50%;box-shadow:0 0 0 34px rgba(198,169,107,.025),0 0 0 78px rgba(82,106,141,.035);pointer-events:none}
+body:not(.atom-home) .section3>.eyebrow,body:not(.atom-home) .sobreNos .tituloSc,body:not(.atom-home) .ws-kicker{color:var(--atom-gold)!important;font:500 10px/1.5 "DM Mono",monospace!important;letter-spacing:.2em!important;text-transform:uppercase}
+body:not(.atom-home) .section3 .atmws,body:not(.atom-home) .sobreNos .tt1{max-width:980px!important;margin:18px 0 24px!important;color:var(--atom-paper)!important;font:500 clamp(48px,7.4vw,100px)/.98 "Space Grotesk",sans-serif!important;letter-spacing:-.075em!important}
+body:not(.atom-home) .section3 .atmws span{color:#8fa2bd!important}
+body:not(.atom-home) .tt1ws{max-width:800px!important;color:var(--atom-gold)!important;font-size:clamp(19px,2.4vw,28px)!important;line-height:1.4!important}
+body:not(.atom-home) .tt2ws,body:not(.atom-home) .sobreNos .tt2{max-width:720px!important;color:rgba(241,240,236,.66)!important;font-size:15px!important;line-height:1.9!important}
+body:not(.atom-home) .divtxtws{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(22px,5vw,70px)!important;margin:80px auto!important}
+body:not(.atom-home) .divtxtws article,body:not(.atom-home) .standard-grid article,body:not(.atom-home) .divCards .card,body:not(.atom-home) .ws-diferenciais-grid article{position:relative;padding:26px 26px 30px!important;border:1px solid rgba(241,240,236,.12)!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018))!important;box-shadow:0 22px 70px rgba(0,0,0,.13);transition:transform .6s var(--atom-ease),border-color .6s var(--atom-ease),background .6s var(--atom-ease)}
+body:not(.atom-home) .divtxtws article:hover,body:not(.atom-home) .standard-grid article:hover,body:not(.atom-home) .divCards .card:hover,body:not(.atom-home) .ws-diferenciais-grid article:hover{transform:translateY(-7px);border-color:rgba(198,169,107,.42)!important}
+body:not(.atom-home) .divtxtws h2,body:not(.atom-home) .standard-section>h2,body:not(.atom-home) .btwalg>h2{font:500 clamp(27px,3vw,42px)/1.08 "Space Grotesk",sans-serif!important;letter-spacing:-.045em}
+body:not(.atom-home) .divtxtws p,body:not(.atom-home) .standard-grid p,body:not(.atom-home) .standard-section>p{color:rgba(241,240,236,.62)!important;font-size:13px!important;line-height:1.9!important}
+body:not(.atom-home) .standard-section{padding:58px 0 28px!important}
+body:not(.atom-home) .standard-grid{gap:18px!important}
+body:not(.atom-home) .standard-grid article{min-height:220px}
+body:not(.atom-home) .standard-grid h3{font:500 24px "Space Grotesk",sans-serif!important}
+body:not(.atom-home) .ws-diferenciais{margin:85px auto!important;padding:clamp(26px,5vw,60px)!important;border:1px solid rgba(241,240,236,.12)!important;border-radius:26px!important;background:rgba(255,255,255,.025)!important}
+body:not(.atom-home) .ws-diferenciais-grid{gap:16px!important}
+body:not(.atom-home) .ws-diferenciais-grid article{background:rgba(255,255,255,.035)!important}
+body:not(.atom-home) .processo-3d{margin-top:30px;border:1px solid rgba(241,240,236,.13);border-radius:24px;padding:24px;background:linear-gradient(135deg,rgba(82,106,141,.16),rgba(255,255,255,.025));box-shadow:0 30px 80px rgba(0,0,0,.2)}
+body:not(.atom-home) .divbttws{margin-top:42px!important}
+body:not(.atom-home) .divbttws a,body:not(.atom-home) .standard-link{padding:14px 21px!important;border-radius:14px!important;border:1px solid rgba(241,240,236,.2)!important;background:rgba(255,255,255,.055)!important;color:var(--atom-paper)!important}
+body:not(.atom-home) .divbttws a:first-child{background:var(--atom-gold)!important;border-color:var(--atom-gold)!important;color:var(--atom-ink)!important}
+body:not(.atom-home) .site-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;margin-top:90px!important;padding:28px 0 0!important;border-color:rgba(241,240,236,.15)!important}
+body:not(.atom-home) .site-footer nav{display:flex;flex-wrap:wrap;gap:18px}
+body:not(.atom-home) .site-footer a{color:rgba(241,240,236,.7);text-decoration:none}
+body:not(.atom-home) .site-footer .footer-wordmark{font:600 26px "Space Grotesk";letter-spacing:-.07em;color:var(--atom-paper)}
+body:not(.atom-home) .site-footer p,body:not(.atom-home) .site-footer>span{color:rgba(241,240,236,.48);font-size:11px}
+body:not(.atom-home) .sobreNos .ss2{max-width:1180px;margin:auto}
+body:not(.atom-home) .sobreNos .divCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:64px 0}
+body:not(.atom-home) .sobreNos .card img{width:100%;height:180px;object-fit:cover;border-radius:14px;filter:saturate(.7) brightness(.8)}
+body:not(.atom-home) .sobreNos .card h2{font:500 25px "Space Grotesk";margin:20px 0 10px}
+body:not(.atom-home) .sobreNos .card p{color:rgba(241,240,236,.62);font-size:13px;line-height:1.85}
+body:not(.atom-home) .sobreNos .card.branco{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02))!important;color:var(--atom-paper)!important}
+body:not(.atom-home) .sobreNos .sobreN2{margin:90px 0 22px;padding-top:30px;border-top:1px solid rgba(241,240,236,.16)}
+body:not(.atom-home) .sobreNos .quemS{font:500 clamp(36px,5vw,64px) "Space Grotesk";letter-spacing:-.06em}
+body:not(.atom-home) .sobreNos .quemSP{color:var(--atom-gold);font-size:20px}
+body:not(.atom-home) .sobreNos .divname{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+body:not(.atom-home) .sobreNos .divname p{padding:24px;border:1px solid rgba(241,240,236,.12);border-radius:18px;color:rgba(241,240,236,.68);line-height:1.85}
+body:not(.atom-home) .sobreNos .divname .pp1{grid-column:1/-1;color:var(--atom-gold)}
+body:not(.atom-home) .standard-form{max-width:780px!important;margin-top:44px!important;padding:clamp(22px,4vw,42px);border:1px solid rgba(241,240,236,.14);border-radius:24px;background:rgba(255,255,255,.035)}
+body:not(.atom-home) .standard-form label{color:rgba(241,240,236,.72)!important}
+body:not(.atom-home) .standard-form input,body:not(.atom-home) .standard-form textarea{border:1px solid rgba(241,240,236,.18)!important;border-radius:12px!important;background:rgba(0,0,0,.22)!important;color:var(--atom-paper)!important}
+body:not(.atom-home) .standard-form button{border-radius:14px!important;background:var(--atom-gold)!important;color:var(--atom-ink)!important;border:0!important}
+body:not(.atom-home) [data-page-reveal]{opacity:0;transform:translateY(32px);clip-path:inset(0 0 14% 0);transition:opacity .8s var(--atom-ease),transform .95s var(--atom-ease),clip-path 1s var(--atom-ease);transition-delay:var(--reveal-delay,0ms)}
+body:not(.atom-home) [data-page-reveal="left"]{transform:translateX(-38px);clip-path:inset(0 12% 0 0)}
+body:not(.atom-home) [data-page-reveal="right"]{transform:translateX(38px);clip-path:inset(0 0 0 12%)}
+body:not(.atom-home) [data-page-reveal].is-in{opacity:1;transform:none;clip-path:inset(0)}
+@media(max-width:760px){body:not(.atom-home) .section3,body:not(.atom-home) .sobreNos{padding:116px 20px 70px!important}body:not(.atom-home) .section3 .atmws,body:not(.atom-home) .sobreNos .tt1{font-size:clamp(42px,11vw,62px)!important}body:not(.atom-home) .standard-grid,body:not(.atom-home) .sobreNos .divCards,body:not(.atom-home) .sobreNos .divname,body:not(.atom-home) .ws-diferenciais-grid{grid-template-columns:1fr!important}body:not(.atom-home) .divtxtws{grid-template-columns:1fr!important;margin:48px auto!important}body:not(.atom-home) .sobreNos .divname .pp1{grid-column:auto}body:not(.atom-home) .site-footer{align-items:flex-start!important;flex-direction:column}body:not(.atom-home) .site-footer nav{gap:13px}body:not(.atom-home) .section3:before,body:not(.atom-home) .sobreNos:before{width:190px;right:2vw;top:78px}}
+@media(prefers-reduced-motion:reduce){body:not(.atom-home) [data-page-reveal]{opacity:1;transform:none;clip-path:none;transition:none}}
