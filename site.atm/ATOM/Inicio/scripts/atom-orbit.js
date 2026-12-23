@@ -6,127 +6,136 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const fallback = host?.querySelector(".orbit-fallback");
   if (!host || !canvas) return;
 
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const smallScreen = window.matchMedia("(max-width: 720px)").matches;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small = matchMedia("(max-width: 720px)").matches;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !smallScreen, powerPreference: "low-power" });
+    renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !small, powerPreference: "low-power" });
   } catch {
     canvas.hidden = true;
     if (fallback) fallback.style.display = "grid";
     return;
   }
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-  camera.position.set(0, 0, 8.4);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, smallScreen ? 1.25 : 1.8));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.25 : 1.65));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.18;
+  renderer.toneMappingExposure = 1.08;
 
-  const root = new THREE.Group();
-  scene.add(root);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
+  camera.position.set(0, 0, 8.7);
+  const sculpture = new THREE.Group();
+  scene.add(sculpture);
 
-  const core = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(1.02, 5),
-    new THREE.MeshPhysicalMaterial({ color: 0x7c879d, metalness: 0.88, roughness: 0.2, clearcoat: 0.9, clearcoatRoughness: 0.14 })
-  );
-  root.add(core);
+  const titanium = new THREE.MeshPhysicalMaterial({ color: 0xb9c0c9, metalness: .94, roughness: .24, clearcoat: .8, clearcoatRoughness: .2 });
+  const graphite = new THREE.MeshPhysicalMaterial({ color: 0x252c37, metalness: .88, roughness: .3, clearcoat: .7 });
+  const ceramic = new THREE.MeshPhysicalMaterial({ color: 0x727d8d, metalness: .62, roughness: .28 });
+  const accent = new THREE.MeshStandardMaterial({ color: 0x526a8d, metalness: .78, roughness: .2, emissive: 0x182b48, emissiveIntensity: .18 });
 
-  const inner = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(0.72, 4),
-    new THREE.MeshStandardMaterial({ color: 0x111a2b, metalness: 0.72, roughness: 0.26, emissive: 0x071a52, emissiveIntensity: 0.38, wireframe: true })
-  );
-  root.add(inner);
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.08, 2), graphite);
+  core.scale.set(.92, 1.08, .78);
+  core.rotation.set(.22, .34, -.12);
+  sculpture.add(core);
 
-  const ringMaterial = new THREE.MeshStandardMaterial({ color: 0xdce3f1, metalness: 0.94, roughness: 0.22 });
-  const blueMaterial = new THREE.MeshStandardMaterial({ color: 0x1746db, metalness: 0.72, roughness: 0.2, emissive: 0x071b62, emissiveIntensity: 0.24 });
-  const goldMaterial = new THREE.MeshStandardMaterial({ color: 0xffd33d, metalness: 0.72, roughness: 0.22, emissive: 0x3a2500, emissiveIntensity: 0.12 });
+  const innerFacet = new THREE.Mesh(new THREE.IcosahedronGeometry(.78, 1), titanium);
+  innerFacet.scale.set(.76, .98, .7);
+  innerFacet.rotation.set(.4, -.28, .16);
+  sculpture.add(innerFacet);
 
-  const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.026, 12, 180), ringMaterial);
-  ringA.rotation.set(0.85, 0.25, -0.42);
-  root.add(ringA);
-  const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.018, 10, 180), blueMaterial);
-  ringB.rotation.set(-0.62, 0.85, 0.5);
-  root.add(ringB);
-  const ringC = new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.014, 10, 160), goldMaterial);
-  ringC.rotation.set(1.15, -0.5, 0.95);
-  root.add(ringC);
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(1.23, .105, 18, 144), titanium);
+  collar.rotation.set(.95, .16, -.32);
+  sculpture.add(collar);
 
-  const nodes = new THREE.Group();
-  const nodeGeometry = new THREE.SphereGeometry(0.075, 24, 24);
-  [[1.62,0.1,0.1,0xffd33d],[0,1.9,0,0x1746db],[-1.2,-0.4,0.6,0xe6e9f1]].forEach(([x,y,z,color]) => {
-    const node = new THREE.Mesh(nodeGeometry, new THREE.MeshStandardMaterial({ color, metalness: 0.7, roughness: 0.18, emissive: color, emissiveIntensity: 0.16 }));
-    node.position.set(x,y,z);
-    nodes.add(node);
-  });
-  root.add(nodes);
+  const rearBand = new THREE.Mesh(new THREE.TorusGeometry(1.48, .035, 12, 160), ceramic);
+  rearBand.rotation.set(-.5, .8, .22);
+  rearBand.position.set(.12, -.05, -.18);
+  sculpture.add(rearBand);
 
-  scene.add(new THREE.AmbientLight(0x9aa9cc, 1.05));
-  const key = new THREE.DirectionalLight(0xffffff, 3.2);
-  key.position.set(3, 4, 5); scene.add(key);
-  const blueLight = new THREE.PointLight(0x1746ff, 34, 12);
-  blueLight.position.set(-3, -1, 2); scene.add(blueLight);
-  const warmLight = new THREE.PointLight(0xffd33d, 13, 9);
-  warmLight.position.set(2, -2, -1); scene.add(warmLight);
+  const precisionBand = new THREE.Mesh(new THREE.TorusGeometry(1.02, .022, 10, 144), accent);
+  precisionBand.rotation.set(1.32, -.62, .68);
+  precisionBand.position.set(-.06, .02, .24);
+  sculpture.add(precisionBand);
 
-  let targetX = 0, targetY = 0, scrollTarget = 0, visible = true, frame = 0;
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(.19, .19, .12, 48), titanium);
+  hub.rotation.x = Math.PI / 2;
+  hub.position.set(.03, .03, 1.03);
+  sculpture.add(hub);
+  const inset = new THREE.Mesh(new THREE.CylinderGeometry(.105, .105, .125, 48), accent);
+  inset.rotation.x = Math.PI / 2;
+  inset.position.set(.03, .03, 1.105);
+  sculpture.add(inset);
+
+  const pin = new THREE.Mesh(new THREE.SphereGeometry(.045, 20, 20), accent);
+  pin.position.set(-1.28, .52, .12);
+  sculpture.add(pin);
+
+  scene.add(new THREE.HemisphereLight(0xc9d2df, 0x171a20, 1.25));
+  const key = new THREE.DirectionalLight(0xffffff, 3.1);
+  key.position.set(3.8, 4.5, 5.5);
+  scene.add(key);
+  const rim = new THREE.DirectionalLight(0x8198bb, 2.2);
+  rim.position.set(-4, 1.4, -3);
+  scene.add(rim);
+  const fill = new THREE.PointLight(0x8296b6, 11, 10);
+  fill.position.set(-3, -2, 3);
+  scene.add(fill);
+
   const resize = () => {
-    const rect = host.getBoundingClientRect();
-    const width = Math.max(1, rect.width);
-    const height = Math.max(1, rect.height);
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
+    const r = host.getBoundingClientRect();
+    renderer.setSize(Math.max(1, r.width), Math.max(1, r.height), false);
+    camera.aspect = Math.max(1, r.width) / Math.max(1, r.height);
     camera.updateProjectionMatrix();
   };
   resize();
-  const observer = new ResizeObserver(resize);
-  observer.observe(host);
+  new ResizeObserver(resize).observe(host);
 
-  const onPointer = event => {
-    const rect = host.getBoundingClientRect();
-    targetY = ((event.clientX - rect.left) / rect.width - 0.5) * 0.28;
-    targetX = ((event.clientY - rect.top) / rect.height - 0.5) * 0.28;
+  let visible = true, raf = 0, targetX = .08, targetY = -.18, scroll = 0;
+  const pointer = e => {
+    const r = host.getBoundingClientRect();
+    targetY = ((e.clientX - r.left) / r.width - .5) * .32;
+    targetX = ((e.clientY - r.top) / r.height - .5) * .26;
   };
-  const onLeave = () => { targetX = 0; targetY = 0; };
-  if (!reduced && !smallScreen) {
-    host.addEventListener("pointermove", onPointer, { passive: true });
-    host.addEventListener("pointerleave", onLeave, { passive: true });
+  const leave = () => { targetX = .08; targetY = -.18; };
+  if (!reduced && !small) {
+    host.addEventListener("pointermove", pointer, { passive: true });
+    host.addEventListener("pointerleave", leave, { passive: true });
   }
 
   const visibility = new IntersectionObserver(entries => {
     visible = entries[0]?.isIntersecting ?? true;
-    if (visible && !reduced) render();
-  }, { threshold: 0.04 });
+    if (visible && !reduced) start();
+    else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+  }, { threshold: .02 });
   visibility.observe(host);
 
   const onScroll = () => {
-    const rect = host.getBoundingClientRect();
-    const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
-    scrollTarget = progress * 0.48;
+    const r = host.getBoundingClientRect();
+    scroll = Math.max(-1, Math.min(1, (innerHeight * .55 - r.top) / Math.max(1, innerHeight + r.height)));
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  let raf = 0;
   const render = () => {
-    if (!visible || document.hidden) { raf = 0; return; }
-    root.rotation.x += (targetX - root.rotation.x) * 0.055;
-    root.rotation.y += (targetY - root.rotation.y) * 0.055;
-    camera.position.z += ((8.4 - scrollTarget) - camera.position.z) * 0.035;
+    raf = 0;
+    if (!visible || document.hidden) return;
+    sculpture.rotation.x += (targetX + scroll * .09 - sculpture.rotation.x) * .035;
+    sculpture.rotation.y += (targetY + scroll * .13 - sculpture.rotation.y) * .035;
+    sculpture.position.y += (scroll * .28 - sculpture.position.y) * .035;
+    sculpture.position.z += (Math.abs(scroll) * .18 - sculpture.position.z) * .035;
     renderer.render(scene, camera);
     raf = requestAnimationFrame(render);
   };
-  const start = () => { if (!raf && visible && !document.hidden) render(); };
+  function start() {
+    if (!raf && visible && !document.hidden && !reduced) raf = requestAnimationFrame(render);
+  }
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { if (raf) cancelAnimationFrame(raf); raf = 0; }
+    if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; }
     else start();
   });
   if (reduced) {
-    root.rotation.set(0.08, -0.2, 0);
+    sculpture.rotation.set(.08, -.18, 0);
     renderer.render(scene, camera);
   } else start();
-
   if (fallback) fallback.style.display = "none";
 })();
