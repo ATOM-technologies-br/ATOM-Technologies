@@ -119,8 +119,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
   const render = () => {
     raf = 0;
     if (!visible || document.hidden) return;
-    sculpture.rotation.x += (targetX + scroll * .09 - sculpture.rotation.x) * .035;
-    sculpture.rotation.y += (targetY + scroll * .13 - sculpture.rotation.y) * .035;
+    const idle = performance.now() * 0.00018;
+    sculpture.rotation.x += (targetX + scroll * .09 + Math.sin(idle * .72) * .018 - sculpture.rotation.x) * .035;
+    sculpture.rotation.y += (targetY + scroll * .13 + Math.sin(idle) * .035 - sculpture.rotation.y) * .035;
+    sculpture.rotation.z += (Math.sin(idle * .58) * .014 - sculpture.rotation.z) * .025;
     sculpture.position.y += (scroll * .28 - sculpture.position.y) * .035;
     sculpture.position.z += (Math.abs(scroll) * .18 - sculpture.position.z) * .035;
     renderer.render(scene, camera);
