@@ -260,7 +260,6 @@ body.atom-home.is-intro-pending .atom-brand>span{opacity:0}
   background:radial-gradient(ellipse at center,rgba(4,7,13,.54) 0%,rgba(7,11,18,.25) 36%,transparent 72%);
   filter:blur(34px);mix-blend-mode:multiply;
 }
-.atom-hero>*{position:relative}
 .atom-hero>.hero-grid{position:absolute;z-index:0}
 .atom-hero>.hero-topline,.atom-hero>.hero-copy,.atom-hero>.hero-object,.atom-hero>.hero-side,.atom-hero>.hero-bottomline{z-index:2}
 .atom-hero>.hero-copy{z-index:4}
