@@ -19,7 +19,7 @@
 :is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"]):before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(112deg,transparent 20%,rgba(255,255,255,.14) 48%,transparent 72%);transform:translateX(-125%);transition:transform .72s cubic-bezier(.22,1,.36,1)}
 :is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"]):hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.2),0 0 0 1px rgba(198,169,107,.12)}
 :is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"]):hover:before{transform:translateX(125%)}
-:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit']):active{transform:translateY(-1px) scale(.985)}
+:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"]):active{transform:translateY(-1px) scale(.985)}
 :is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"],a.line-link,a.text-link) svg{transition:transform .4s cubic-bezier(.22,1,.36,1)}
 :is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"],a.line-link,a.text-link):hover svg{transform:translate(3px,-2px)}
 @media(hover:none){:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"]):hover{transform:none;box-shadow:none}}
