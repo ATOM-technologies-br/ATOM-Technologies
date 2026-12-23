@@ -30,7 +30,7 @@ body.atom-home{margin:0;min-width:320px;overflow-x:hidden;background:var(--paper
 .text-link span,.underlined-link span{margin-left:9px;color:var(--blue)}
 .text-link:hover,.underlined-link:hover{color:var(--blue)}
 .hero-art{position:relative;min-height:520px;display:grid;place-items:center;color:#fff}
-.atom-graphic{width:min(100%,640px);overflow:visible;filter:drop-shadow(0 30px 45px rgba(4,19,91,.2))}
+.atom-graphic{width:min(100%,640px);overflow:visible;filter:drop-shadow(0 30px 45px rgba(4,19,91,.2));transform:perspective(900px) rotateX(var(--pointer-y,0deg)) rotateY(var(--pointer-x,0deg));transition:transform .45s var(--ease)}
 .art-label{position:absolute;z-index:2;font:9px "DM Mono",monospace;letter-spacing:.1em;color:rgba(255,255,255,.65)}
 .art-label b{font-weight:400;color:#fff}.label-a{top:12%;left:2%}.label-b{bottom:10%;left:5%}.label-b span{color:var(--yellow);padding:0 4px}
 .art-index{position:absolute;right:1%;bottom:10%;font:600 13px "Space Grotesk";letter-spacing:.1em;color:#fff}.art-index span{color:var(--yellow)}
