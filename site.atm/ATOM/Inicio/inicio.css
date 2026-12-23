@@ -195,7 +195,7 @@ html body.atom-home .atom-site-header nav a{border-radius:999px!important;backgr
 .atom-brand-intro{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:#101319;opacity:1;visibility:visible;transition:opacity .75s cubic-bezier(.22,1,.36,1),visibility .75s;overflow:hidden}
 .atom-brand-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
 .intro-wordmark{display:flex;align-items:center;gap:0;transform-origin:center;will-change:transform}
-.intro-wordmark img{width:clamp(90px,13vw,150px);height:clamp(90px,13vw,150px);object-fit:contain;animation:atom-intro-spin 2s cubic-bezier(.22,1,.36,1) both;filter:drop-shadow(0 0 36px rgba(198,169,107,.22))}
+.intro-wordmark img{width:clamp(90px,13vw,150px);height:clamp(90px,13vw,150px);object-fit:contain;animation:atom-intro-spin 3s cubic-bezier(.45,0,.55,1) both;filter:drop-shadow(0 0 36px rgba(198,169,107,.22))}
 .intro-wordmark span{display:none}
 .intro-caption{position:absolute;top:calc(50% + 105px);color:rgba(241,240,236,.42);font:9px "DM Mono",monospace;letter-spacing:.28em;opacity:0;animation:intro-caption-in .8s 1.1s forwards}
 body.atom-home.is-intro-pending{overflow:hidden}
@@ -204,7 +204,7 @@ body.atom-home.is-intro-pending .atom-brand>span{opacity:0}
 .atom-brand>img,body.atom-home .atom-brand>span{transition:opacity .35s ease}
 .atom-brand>span{display:inline-block;white-space:nowrap}
 .atom-brand .brand-dot{color:var(--yellow)}
-@keyframes atom-intro-spin{0%{transform:rotate(-35deg) scale(.72)}100%{transform:rotate(685deg) scale(1)}}
+@keyframes atom-intro-spin{0%{transform:rotate(0deg) scale(.94)}100%{transform:rotate(360deg) scale(1)}}
 @keyframes intro-caption-in{to{opacity:1}}
 /* ATOM PAPER STUDIO — tactile editorial composition */
 .atom-paper-studio{--paper-bg:#dce3e9;--paper-ink:#1b2532;position:relative;isolation:isolate;overflow:hidden;padding:34px clamp(22px,6vw,92px) 42px;background:var(--paper-bg);color:var(--paper-ink);transition:background-color 1s cubic-bezier(.22,1,.36,1);min-height:760px}
