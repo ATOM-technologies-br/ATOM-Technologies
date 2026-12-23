@@ -46,17 +46,16 @@
       typeBrand();
       setTimeout(() => intro.remove(), 850);
     };
+    // One slow, smooth rotation before the logo travels into the header.
     setTimeout(() => {
       const from = introMark.getBoundingClientRect();
       const to = brandImage.getBoundingClientRect();
       const dx = to.left + to.width / 2 - (from.left + from.width / 2);
       const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-      introMark.style.transition = "transform 1.15s cubic-bezier(.22,1,.36,1)";
+      introMark.style.transition = "transform 1.25s cubic-bezier(.22,1,.36,1)";
       introMark.style.transform = `translate3d(${dx}px,${dy}px,0) scale(.27)`;
-      introImage.style.animation = "none";
-      introImage.style.transform = "rotate(1080deg)";
-      setTimeout(finish, 1120);
-    }, 2000);
+      setTimeout(finish, 1250);
+    }, 3000);
   };
 
   let firstVisit = false;
