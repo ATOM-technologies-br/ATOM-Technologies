@@ -778,3 +778,13 @@ body { background-image:radial-gradient(ellipse at 80% 0%,rgba(42,62,101,.2),tra
  .sobreNos .divname { margin:0 !important; }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+.atom-page-footer { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:16px 26px; margin:76px auto 0; padding:28px 0 0; border-top:1px solid rgba(242,239,232,.16); color:rgba(242,239,232,.5); font-size:10px; }
+.atom-page-footer .footer-wordmark { color:#F2EFE8; font:600 22px "Space Grotesk",sans-serif; letter-spacing:-.08em; text-decoration:none; }
+.atom-page-footer .footer-wordmark span { color:#D6A84B; font:9px Inter,sans-serif; vertical-align:top; }
+.atom-page-footer p { margin:0; color:rgba(242,239,232,.52); }
+.atom-page-footer nav { display:flex; flex-wrap:wrap; gap:14px; }
+.atom-page-footer nav a { color:rgba(242,239,232,.58); text-decoration:none; }
+.atom-page-footer nav a:hover { color:#D6A84B; }
+.atom-page-footer>span { grid-column:1/-1; font-size:9px; letter-spacing:.1em; }
+@media(max-width:760px) { .atom-page-footer { grid-template-columns:1fr auto; } .atom-page-footer p,.atom-page-footer nav,.atom-page-footer>span { grid-column:1/-1; } }
