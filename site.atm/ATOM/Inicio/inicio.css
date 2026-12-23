@@ -166,3 +166,27 @@ body.atom-home{margin:0;min-width:320px;overflow-x:hidden;background:var(--graph
 html body.atom-home header.atom-site-header{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:10000!important;background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html body.atom-home .atom-hero{padding-top:76px}
 html body.atom-home .atom-site-header nav a{border-radius:999px!important;background:rgba(20,26,36,.28)!important;border:1px solid rgba(241,240,236,.18)!important;backdrop-filter:blur(18px) saturate(145%)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important}
+
+
+/* BRAND INTRO — a single, deliberate entrance sequence */
+.atom-home.is-intro-pending{overflow:hidden}
+.atom-brand-intro{position:fixed;inset:0;z-index:20000;display:grid;place-content:center;justify-items:center;gap:22px;background:#111318;opacity:1;visibility:visible;pointer-events:auto}
+.intro-wordmark{display:flex;align-items:center;gap:16px;color:#F1F0EC;font:600 clamp(42px,7vw,76px)/1 "Space Grotesk",sans-serif;letter-spacing:-.085em;will-change:transform}
+.intro-wordmark img{width:clamp(52px,7vw,78px);height:clamp(52px,7vw,78px);object-fit:contain}
+.intro-caption{color:rgba(241,240,236,.46);font:9px "DM Mono",monospace;letter-spacing:.24em;opacity:0;transform:translateY(8px)}
+.atom-home.is-intro-pending .atom-site-header .atom-brand{opacity:0}
+.atom-home.is-intro-pending .hero-copy>*{opacity:0;transform:translateY(22px)}
+.atom-home.is-intro-pending .hero-topline,.atom-home.is-intro-pending .hero-side,.atom-home.is-intro-pending .hero-bottomline{opacity:0}
+.atom-home.is-intro-complete .atom-brand-intro{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .38s ease,visibility .38s}
+.atom-home.is-intro-complete .atom-site-header .atom-brand{animation:brandHeaderIn .5s cubic-bezier(.22,1,.36,1) both}
+.atom-home.is-intro-complete .hero-topline,.atom-home.is-intro-complete .hero-side,.atom-home.is-intro-complete .hero-bottomline{animation:interfaceIn .7s .16s cubic-bezier(.22,1,.36,1) both}
+.atom-home.is-intro-complete .hero-copy>*{animation:heroLineIn .72s cubic-bezier(.22,1,.36,1) both}
+.atom-home.is-intro-complete .hero-copy .eyebrow{animation-delay:.12s}
+.atom-home.is-intro-complete .hero-copy h1{animation-delay:.24s}
+.atom-home.is-intro-complete .hero-copy .hero-brand-signature{animation-delay:.38s}
+.atom-home.is-intro-complete .hero-copy .hero-description{animation-delay:.5s}
+.atom-home.is-intro-complete .hero-copy .hero-actions{animation-delay:.62s}
+@keyframes brandHeaderIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes interfaceIn{from{opacity:0}to{opacity:1}}
+@keyframes heroLineIn{to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.atom-brand-intro,.atom-home.is-intro-complete .atom-site-header .atom-brand,.atom-home.is-intro-complete .hero-copy>*,.atom-home.is-intro-complete .hero-topline,.atom-home.is-intro-complete .hero-side,.atom-home.is-intro-complete .hero-bottomline{animation:none!important;transition:none!important}.atom-home.is-intro-pending .atom-site-header .atom-brand,.atom-home.is-intro-pending .hero-copy>*,.atom-home.is-intro-pending .hero-topline,.atom-home.is-intro-pending .hero-side,.atom-home.is-intro-pending .hero-bottomline{opacity:1;transform:none}}
