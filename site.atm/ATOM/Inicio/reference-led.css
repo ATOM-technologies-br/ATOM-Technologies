@@ -201,3 +201,14 @@ header>a>img[alt="Logotipo ATOM"]{
 @media(max-width:760px){
   .sobreNos .divCards .card img{width:150px!important;height:150px!important;margin-bottom:18px!important}
 }
+
+html body:not(.atom-home) .sobreNos .divCards .card img{
+  width:min(100%,180px)!important;height:180px!important;object-fit:contain!important;
+  object-position:center!important;border-radius:18px!important;
+  margin:0 auto 22px!important;background:rgba(255,255,255,.035)!important;
+  filter:none!important;opacity:1!important;
+}
+html body:not(.atom-home) header>a img[alt="Logotipo ATOM"]{border-radius:14px!important}
+@media(max-width:760px){
+  html body:not(.atom-home) .sobreNos .divCards .card img{width:150px!important;height:150px!important}
+}
