@@ -125,3 +125,14 @@ html body header .brand { color:#F2EFE8 !important; font:600 20px "Space Grotesk
   }
   html body header:has([data-menu-toggle]) .atom-nav.open { display:flex !important; }
 }
+
+/* ATOM GLOBAL HEADER — transparent glass, fixed on every page */
+html{scroll-padding-top:104px}
+html body>header,html body header.atom-site-header{position:fixed!important;inset:0 0 auto!important;z-index:9999!important;min-height:76px!important;padding:12px clamp(18px,5vw,72px)!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:blur(0)!important;backdrop-filter:blur(0)!important}
+html body>header:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(12,16,24,.16),rgba(12,16,24,0))}
+html body>header> a:first-child,html body>header nav{position:relative;z-index:1}
+html body>header nav ul{gap:7px!important}
+html body>header nav a,html body>header .s1,html body>header nav button{min-height:40px!important;padding:10px 14px!important;border-radius:999px!important;background:rgba(18,23,32,.28)!important;border:1px solid rgba(241,240,236,.18)!important;color:rgba(241,240,236,.9)!important;box-shadow:0 5px 22px rgba(0,0,0,.08)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important;backdrop-filter:blur(18px) saturate(145%)!important;transition:background .35s cubic-bezier(.22,1,.36,1),border-color .35s cubic-bezier(.22,1,.36,1),color .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1)!important}
+html body>header nav a:hover,html body>header nav a.active,html body>header nav a[aria-current="page"],html body>header .s1:hover,html body>header .s1.active{background:rgba(82,106,141,.58)!important;border-color:rgba(241,240,236,.34)!important;color:#fff!important;transform:translateY(-2px)}
+html body button,html body .button,html body a.button,html body .btn,html body .standard-link,html body .divbttws a,html body .contact-button,html body .rail-control,html body .etapas-seta{border-radius:14px!important}
+@media(max-width:760px){html body>header,html body header.atom-site-header{min-height:64px!important;padding:8px 10px!important;gap:8px!important}html body>header nav ul{gap:4px!important}html body>header nav a,html body>header .s1{min-height:35px!important;padding:8px 10px!important;font-size:10px!important}}
