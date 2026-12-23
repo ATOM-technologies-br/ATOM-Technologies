@@ -42,6 +42,7 @@
       finished = true;
       intro.classList.add("is-leaving");
       body.classList.remove("is-intro-pending");
+      body.classList.add("is-intro-complete");
       brandImage.style.opacity = "1";
       typeBrand();
       setTimeout(() => intro.remove(), 850);
