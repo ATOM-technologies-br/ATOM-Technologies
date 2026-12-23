@@ -5,72 +5,99 @@
   if (legacyYear) legacyYear.textContent = currentYear;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const intro = document.getElementById("atom-brand-intro");
+  const introTemplate = document.getElementById("atom-brand-intro");
   const body = document.body;
   const brand = document.querySelector(".atom-brand");
-  const introMark = intro?.querySelector(".intro-wordmark");
-  const introImage = intro?.querySelector("img");
   const brandImage = brand?.querySelector("img");
   const brandText = brand?.querySelector(":scope > span");
-  const INTRO_KEY = "atom-brand-intro-seen-v2";
+  let activeIntro = null;
+  let hiddenAt = 0;
+  let introRunning = false;
 
   const typeBrand = () => {
     if (!brandText) return;
     const textNode = [...brandText.childNodes].find(n => n.nodeType === Node.TEXT_NODE);
     if (!textNode) return;
-    const full = "ATOM";
     textNode.nodeValue = "";
     brandText.style.opacity = "1";
     let i = 0;
     const type = () => {
-      if (i < full.length) { textNode.nodeValue += full[i++]; setTimeout(type, 105); }
+      if (i < 4) { textNode.nodeValue += "ATOM"[i++]; setTimeout(type, 105); }
     };
     type();
   };
 
   const runIntro = () => {
-    if (!intro || !introMark || !introImage || !brandImage || reduceMotion) {
-      intro?.remove();
-      body.classList.remove("is-intro-pending");
-      if (brandImage) brandImage.style.opacity = "1";
-      if (brandText) brandText.style.opacity = "1";
-      return;
-    }
-    let finished = false;
-    const finish = () => {
-      if (finished) return;
-      finished = true;
-      intro.classList.add("is-leaving");
-      body.classList.remove("is-intro-pending");
-      brandImage.style.opacity = "1";
-      typeBrand();
-      setTimeout(() => intro.remove(), 850);
-    };
-    setTimeout(() => {
-      const from = introMark.getBoundingClientRect();
+    if (!introTemplate || !brandImage || reduceMotion || introRunning) return;
+    introRunning = true;
+    const intro = introTemplate.cloneNode(true);
+    intro.removeAttribute("id");
+    intro.classList.remove("is-leaving");
+    const mark = intro.querySelector(".intro-wordmark");
+    const image = intro.querySelector("img");
+    if (!mark || !image) { introRunning = false; return; }
+    image.style.animation = "none";
+    image.style.transform = "rotate(0deg)";
+    document.body.appendChild(intro);
+    activeIntro = intro;
+    body.classList.add("is-intro-pending");
+    body.classList.remove("is-intro-complete");
+    brandImage.style.opacity = "0";
+    if (brandText) brandText.style.opacity = "0";
+    void image.offsetWidth;
+    image.style.animation = "";
+    // A full, fluid three-second rotation, then the mark travels into the header.
+    window.setTimeout(() => {
+      if (!intro.isConnected) return;
+      const from = mark.getBoundingClientRect();
       const to = brandImage.getBoundingClientRect();
       const dx = to.left + to.width / 2 - (from.left + from.width / 2);
       const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-      introMark.style.transition = "transform 1.15s cubic-bezier(.22,1,.36,1)";
-      introMark.style.transform = `translate3d(${dx}px,${dy}px,0) scale(.27)`;
-      introImage.style.animation = "none";
-      introImage.style.transform = "rotate(1080deg)";
-      setTimeout(finish, 1120);
-    }, 2000);
+      mark.style.transition = "transform 1.25s cubic-bezier(.22,1,.36,1)";
+      mark.style.transform = `translate3d(${dx}px,${dy}px,0) scale(.27)`;
+      window.setTimeout(() => {
+        intro.classList.add("is-leaving");
+        body.classList.remove("is-intro-pending");
+        body.classList.add("is-intro-complete");
+        brandImage.style.opacity = "1";
+        typeBrand();
+        window.setTimeout(() => {
+          intro.remove();
+          if (activeIntro === intro) activeIntro = null;
+          introRunning = false;
+        }, 850);
+      }, 1250);
+    }, 3000);
   };
 
-  let firstVisit = false;
-  try {
-    firstVisit = !localStorage.getItem(INTRO_KEY);
-    if (firstVisit) localStorage.setItem(INTRO_KEY, "1");
-  } catch { firstVisit = !sessionStorage.getItem(INTRO_KEY); sessionStorage.setItem(INTRO_KEY, "1"); }
-  if (intro && firstVisit) runIntro();
+  // Play on every fresh page entry/reload. A short tab switch is ignored;
+  // returning from a genuinely backgrounded window/app replays the intro.
+  if (introTemplate && !reduceMotion) runIntro();
   else {
-    intro?.remove();
+    introTemplate?.remove();
     body.classList.remove("is-intro-pending");
     if (brandImage) brandImage.style.opacity = "1";
     if (brandText) brandText.style.opacity = "1";
   }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      hiddenAt = Date.now();
+      return;
+    }
+    if (document.visibilityState === "visible" && hiddenAt && Date.now() - hiddenAt >= 1500) {
+      hiddenAt = 0;
+      if (activeIntro) {
+        activeIntro.remove();
+        activeIntro = null;
+        introRunning = false;
+        body.classList.remove("is-intro-pending");
+        body.classList.add("is-intro-complete");
+        if (brandImage) brandImage.style.opacity = "1";
+        if (brandText) brandText.style.opacity = "1";
+      }
+      runIntro();
+    }
+  });
 
   const art = document.querySelector(".hero-art");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
