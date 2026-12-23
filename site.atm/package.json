@@ -4,6 +4,6 @@
   "private": true,
   "description": "Site estático ATOM com API serverless e Supabase",
   "engines": {
-    "node": ">=20"
+    "node": "20.x"
   }
 }
