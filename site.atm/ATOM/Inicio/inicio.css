@@ -190,3 +190,52 @@ html body.atom-home .atom-site-header nav a{border-radius:999px!important;backgr
 @keyframes interfaceIn{from{opacity:0}to{opacity:1}}
 @keyframes heroLineIn{to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.atom-brand-intro,.atom-home.is-intro-complete .atom-site-header .atom-brand,.atom-home.is-intro-complete .hero-copy>*,.atom-home.is-intro-complete .hero-topline,.atom-home.is-intro-complete .hero-side,.atom-home.is-intro-complete .hero-bottomline{animation:none!important;transition:none!important}.atom-home.is-intro-pending .atom-site-header .atom-brand,.atom-home.is-intro-pending .hero-copy>*,.atom-home.is-intro-pending .hero-topline,.atom-home.is-intro-pending .hero-side,.atom-home.is-intro-pending .hero-bottomline{opacity:1;transform:none}}
+
+/* FIRST-VISIT BRAND SEQUENCE */
+.atom-brand-intro{position:fixed;inset:0;z-index:20000;display:grid;place-items:center;background:#101319;opacity:1;visibility:visible;transition:opacity .75s cubic-bezier(.22,1,.36,1),visibility .75s;overflow:hidden}
+.atom-brand-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.intro-wordmark{display:flex;align-items:center;gap:0;transform-origin:center;will-change:transform}
+.intro-wordmark img{width:clamp(90px,13vw,150px);height:clamp(90px,13vw,150px);object-fit:contain;animation:atom-intro-spin 2s cubic-bezier(.22,1,.36,1) both;filter:drop-shadow(0 0 36px rgba(198,169,107,.22))}
+.intro-wordmark span{display:none}
+.intro-caption{position:absolute;top:calc(50% + 105px);color:rgba(241,240,236,.42);font:9px "DM Mono",monospace;letter-spacing:.28em;opacity:0;animation:intro-caption-in .8s 1.1s forwards}
+body.atom-home.is-intro-pending{overflow:hidden}
+body.atom-home.is-intro-pending .atom-brand>img{opacity:0}
+body.atom-home.is-intro-pending .atom-brand>span{opacity:0}
+.atom-brand>img,body.atom-home .atom-brand>span{transition:opacity .35s ease}
+.atom-brand>span{display:inline-block;white-space:nowrap}
+.atom-brand .brand-dot{color:var(--yellow)}
+@keyframes atom-intro-spin{0%{transform:rotate(-35deg) scale(.72)}100%{transform:rotate(685deg) scale(1)}}
+@keyframes intro-caption-in{to{opacity:1}}
+/* ATOM PAPER STUDIO — tactile editorial composition */
+.atom-paper-studio{--paper-bg:#dce3e9;--paper-ink:#1b2532;position:relative;isolation:isolate;overflow:hidden;padding:34px clamp(22px,6vw,92px) 42px;background:var(--paper-bg);color:var(--paper-ink);transition:background-color 1s cubic-bezier(.22,1,.36,1);min-height:760px}
+.atom-paper-studio[data-paper-theme="sand"]{--paper-bg:#e9e1d2;--paper-ink:#302b25}
+.atom-paper-studio[data-paper-theme="lavender"]{--paper-bg:#dedfe9;--paper-ink:#272b3a}
+.paper-studio-head,.paper-studio-controls{display:flex;align-items:center;justify-content:space-between;gap:16px;font:9px "DM Mono",monospace;letter-spacing:.16em;color:color-mix(in srgb,var(--paper-ink) 58%,transparent)}
+.paper-stage{position:relative;display:grid;place-items:center;min-height:630px;max-width:1360px;margin:0 auto;touch-action:pan-y;cursor:grab;user-select:none}
+.paper-stage.is-dragging{cursor:grabbing}
+.paper-orbit{position:absolute;border:1px solid color-mix(in srgb,var(--paper-ink) 12%,transparent);border-radius:50%;pointer-events:none}
+.paper-orbit-a{width:min(66vw,760px);aspect-ratio:1}
+.paper-orbit-b{width:min(48vw,560px);aspect-ratio:1;border-style:dashed;opacity:.55}
+.paper-sheet{position:relative;z-index:2;width:min(470px,54vw);min-height:440px;padding:48px 48px 30px;background:#f8f6ef;color:#24272c;box-shadow:0 35px 85px rgba(25,30,38,.19),0 4px 12px rgba(25,30,38,.1);transform:rotate(-2.2deg);transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .35s,background .8s;will-change:transform}
+.paper-stage.is-changing .paper-sheet{opacity:.15;transform:translateY(18px) rotate(1deg) scale(.98)}
+.paper-tape{position:absolute;top:-12px;left:43%;width:92px;height:25px;background:rgba(198,169,107,.55);transform:rotate(-4deg);box-shadow:0 2px 5px #0000000c}
+.paper-sheet-top,.paper-sheet-bottom{display:flex;justify-content:space-between;gap:12px;font:9px "DM Mono",monospace;letter-spacing:.13em;color:#777b80}
+.paper-kicker{margin:54px 0 18px;font:9px "DM Mono",monospace;letter-spacing:.16em;color:#8a7754}
+.paper-sheet h2{margin:0 0 22px;font:600 clamp(36px,4.3vw,57px)/.98 "Space Grotesk",sans-serif;letter-spacing:-.075em}
+.paper-sheet h2 em{color:#657d9b;font-style:normal}
+.paper-description{max-width:330px;color:#64676b;font-size:12px;line-height:1.85}
+.paper-rule{height:1px;margin:38px 0 18px;background:#d9d6ce}
+.paper-side-note{position:absolute;z-index:3;max-width:190px;display:grid;gap:13px;color:var(--paper-ink)}
+.paper-side-left{left:5%;top:24%}.paper-side-right{right:4%;bottom:23%;text-align:right}
+.paper-index,.paper-side-note small{font:9px "DM Mono",monospace;letter-spacing:.15em;opacity:.56}
+.paper-side-note strong{font:500 clamp(19px,2.2vw,28px)/1.1 "Space Grotesk",sans-serif;letter-spacing:-.05em}
+.paper-code-card,.paper-data-card{position:absolute;z-index:4;padding:15px 17px;background:#1a2029;color:#e9e6de;box-shadow:0 16px 35px #18202a24;transform:rotate(5deg)}
+.paper-code-card{right:16%;top:11%;width:185px}.paper-data-card{left:17%;bottom:10%;width:185px;transform:rotate(-4deg);background:#f5f1e7;color:#34383e}
+.paper-code-card>span,.paper-data-card>span{display:block;margin-bottom:12px;font:8px "DM Mono",monospace;letter-spacing:.14em;opacity:.65}
+.paper-code-card code{font:10px/1.8 "DM Mono",monospace;color:#c6a96b}
+.paper-data-card table{width:100%;border-collapse:collapse;font:10px "DM Mono",monospace}.paper-data-card td{padding:5px 0;border-top:1px solid #d8d3c8}.paper-data-card td:last-child{text-align:right}
+.paper-stamp{position:absolute;right:13%;top:48%;padding:10px;border:1px solid color-mix(in srgb,var(--paper-ink) 42%,transparent);border-radius:50%;font:9px/1.3 "DM Mono",monospace;text-align:center;transform:rotate(12deg);opacity:.65}
+.paper-studio-controls{max-width:1360px;margin:0 auto}.paper-dots,.paper-arrows{display:flex;align-items:center;gap:9px}.paper-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--paper-ink) 25%,transparent);cursor:pointer}.paper-dots button.is-active{width:24px;border-radius:8px;background:var(--paper-ink)}.paper-arrows button{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--paper-ink) 28%,transparent);border-radius:50%;background:transparent;color:var(--paper-ink);font-size:16px;cursor:pointer;transition:background .25s,color .25s}.paper-arrows button:hover{background:var(--paper-ink);color:var(--paper-bg)}
+@media(max-width:760px){.atom-paper-studio{min-height:690px;padding:25px 17px 28px}.paper-studio-head{font-size:7px}.paper-stage{min-height:570px}.paper-sheet{width:min(390px,82vw);min-height:390px;padding:38px 30px 25px}.paper-kicker{margin-top:42px}.paper-sheet h2{font-size:clamp(34px,9vw,48px)}.paper-side-left{left:0;top:7%}.paper-side-right{right:0;bottom:5%}.paper-side-note{max-width:130px;gap:6px}.paper-side-note strong{font-size:16px}.paper-side-note small,.paper-index{font-size:7px}.paper-code-card{right:0;top:18%;width:135px;padding:10px;transform:rotate(4deg)}.paper-code-card code{font-size:8px}.paper-data-card{left:0;bottom:14%;width:140px;padding:10px}.paper-stamp{right:3%;top:47%;font-size:7px}.paper-orbit-a{width:90vw}.paper-orbit-b{width:68vw}.paper-studio-controls{font-size:7px}.paper-studio-controls>span:last-child{display:none}}
+@media(max-width:420px){.paper-side-left{top:2%}.paper-side-right{bottom:1%}.paper-code-card{top:14%;right:-4px}.paper-data-card{bottom:11%;left:-3px}.paper-studio-controls{gap:8px}.paper-sheet{width:84vw}.paper-sheet h2{font-size:34px}}
+@media(prefers-reduced-motion:reduce){.atom-brand-intro,.intro-wordmark img,.paper-stage,.paper-sheet,.atom-paper-studio{animation:none!important;transition:none!important}.intro-wordmark img{transform:none!important}}
