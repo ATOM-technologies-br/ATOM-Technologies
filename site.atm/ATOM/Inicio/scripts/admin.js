@@ -9,7 +9,6 @@ const securityEventLabels = {
     admin_mfa_challenge: "Verificação administrativa iniciada",
     admin_mfa_enrollment_required: "Configuração de MFA necessária",
     admin_mfa_verified: "Autenticação em duas etapas ativada",
-    admin_login_success: "Login administrativo realizado",
     admin_login_success: "Login administrativo realizado"
 };
 
