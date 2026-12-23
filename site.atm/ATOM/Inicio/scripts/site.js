@@ -11,7 +11,6 @@
   const brandImage = brand?.querySelector("img");
   const brandText = brand?.querySelector(":scope > span");
   let activeIntro = null;
-  let hiddenAt = 0;
   let introRunning = false;
 
   const typeBrand = () => {
@@ -70,8 +69,8 @@
     }, 3000);
   };
 
-  // Play on every fresh page entry/reload. A short tab switch is ignored;
-  // returning from a genuinely backgrounded window/app replays the intro.
+  // A entrada animada acontece somente ao carregar a página.
+  // Alternar entre abas ou voltar ao navegador não reinicia a sequência.
   if (introTemplate && !reduceMotion) runIntro();
   else {
     introTemplate?.remove();
@@ -79,25 +78,6 @@
     if (brandImage) brandImage.style.opacity = "1";
     if (brandText) brandText.style.opacity = "1";
   }
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") {
-      hiddenAt = Date.now();
-      return;
-    }
-    if (document.visibilityState === "visible" && hiddenAt && Date.now() - hiddenAt >= 1500) {
-      hiddenAt = 0;
-      if (activeIntro) {
-        activeIntro.remove();
-        activeIntro = null;
-        introRunning = false;
-        body.classList.remove("is-intro-pending");
-        body.classList.add("is-intro-complete");
-        if (brandImage) brandImage.style.opacity = "1";
-        if (brandText) brandText.style.opacity = "1";
-      }
-      runIntro();
-    }
-  });
 
   const art = document.querySelector(".hero-art");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
