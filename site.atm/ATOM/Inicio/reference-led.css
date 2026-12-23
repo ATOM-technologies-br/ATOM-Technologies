@@ -269,3 +269,34 @@ html body:not(.atom-home) .sobreNos .divname{width:100%!important}
   }
   html body:not(.atom-home) .site-footer nav{justify-content:flex-start!important}
 }
+
+
+/* Final polish — compact About illustrations and clean transparent mark */
+html body:not(.atom-home) .sobreNos .divCards .card img,
+html body .sobreNos .divCards .card img{
+  display:block!important;
+  width:104px!important;height:104px!important;
+  max-width:104px!important;max-height:104px!important;
+  margin:0 auto 18px!important;padding:0!important;
+  object-fit:contain!important;object-position:center!important;
+  border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;filter:none!important;opacity:1!important;
+}
+html body header>a img[alt="Logotipo ATOM"],
+html body header>a:first-child img,
+html body .atom-brand>img{
+  width:42px!important;height:42px!important;
+  object-fit:contain!important;object-position:center!important;
+  border-radius:0!important;background:transparent!important;
+  padding:0!important;box-shadow:none!important;overflow:visible!important;
+}
+@media(max-width:760px){
+ html body:not(.atom-home) .sobreNos .divCards .card img,
+ html body .sobreNos .divCards .card img{
+   width:82px!important;height:82px!important;max-width:82px!important;max-height:82px!important;
+   margin-bottom:14px!important;
+ }
+ html body header>a img[alt="Logotipo ATOM"],
+ html body header>a:first-child img,
+ html body .atom-brand>img{width:34px!important;height:34px!important}
+}
