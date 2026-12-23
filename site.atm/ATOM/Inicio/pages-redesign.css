@@ -69,3 +69,21 @@ body.atom-home .atom-footer .footer-brand{font-size:clamp(34px,5vw,58px)!importa
 body.atom-home .atom-footer p{color:rgba(241,240,236,.58);font-size:12px}
 body.atom-home .atom-footer>span{font-size:10px;letter-spacing:.08em}
 @media(max-width:700px){body:not(.atom-home) .site-footer{grid-template-columns:1fr!important;margin:72px 20px 0!important;gap:18px!important}body:not(.atom-home) .site-footer nav{justify-content:flex-start!important}body:not(.atom-home) .site-footer>span{grid-column:auto}body.atom-home .atom-footer{grid-template-columns:1fr!important;gap:12px!important}}
+
+/* EDITORIAL PAPER LANGUAGE — inner pages, no repeated generic cards */
+body:not(.atom-home) .section3,body:not(.atom-home) .sobreNos{background-image:linear-gradient(rgba(241,240,236,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(241,240,236,.018) 1px,transparent 1px),radial-gradient(ellipse at 82% 15%,rgba(82,106,141,.2),transparent 36%),linear-gradient(145deg,#111318,#171c25 58%,#111318)!important;background-size:38px 38px,38px 38px,auto,auto!important}
+body:not(.atom-home) .section3:after,body:not(.atom-home) .sobreNos:after{content:"ATOM / WORKING NOTES   ·   2026";position:absolute;top:112px;right:clamp(22px,8vw,120px);padding:11px 15px;background:#eee9dc;color:#30343a;border:1px solid #c9c2b4;box-shadow:3px 5px 0 rgba(0,0,0,.18);font:8px "DM Mono",monospace;letter-spacing:.13em;transform:rotate(2.5deg);pointer-events:none}
+body:not(.atom-home) .divtxtws article,body:not(.atom-home) .standard-grid article,body:not(.atom-home) .divCards .card,body:not(.atom-home) .ws-diferenciais-grid article{padding:24px 22px 26px!important;border:0!important;border-top:1px solid rgba(241,240,236,.22)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;transition:border-color .4s ease,opacity .4s ease!important}
+body:not(.atom-home) .divtxtws article:hover,body:not(.atom-home) .standard-grid article:hover,body:not(.atom-home) .divCards .card:hover,body:not(.atom-home) .ws-diferenciais-grid article:hover{border-color:var(--atom-gold)!important;background:transparent!important}
+body:not(.atom-home) .divtxtws,body:not(.atom-home) .standard-grid,body:not(.atom-home) .sobreNos .divCards,body:not(.atom-home) .ws-diferenciais-grid{gap:clamp(18px,3vw,42px)!important}
+body:not(.atom-home) .sobreNos .card img{height:220px!important;border-radius:0!important;filter:saturate(.68) contrast(1.04)!important}
+body:not(.atom-home) .sobreNos .card h2{font-size:clamp(23px,2.4vw,31px)!important}
+body:not(.atom-home) .ws-diferenciais{border-radius:0!important;border:0!important;border-top:1px solid rgba(241,240,236,.2)!important;border-bottom:1px solid rgba(241,240,236,.2)!important;background:transparent!important;box-shadow:none!important}
+body:not(.atom-home) .processo-3d{border-radius:2px!important;background:linear-gradient(135deg,rgba(82,106,141,.12),rgba(255,255,255,.012))!important;box-shadow:none!important}
+body:not(.atom-home) pre,body:not(.atom-home) .code-panel{padding:22px!important;border:1px solid rgba(198,169,107,.25)!important;border-radius:2px!important;background:#0a0d12!important;color:#d9dfeb!important;overflow:auto}
+body:not(.atom-home) code{font-family:"DM Mono",monospace!important;color:#c6a96b}
+body:not(.atom-home) table{width:100%;border-collapse:collapse;color:rgba(241,240,236,.78);font:12px "DM Mono",monospace}
+body:not(.atom-home) th,body:not(.atom-home) td{padding:13px 12px;text-align:left;border-bottom:1px solid rgba(241,240,236,.14)}
+body:not(.atom-home) th{color:var(--atom-gold);font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+body:not(.atom-home) .standard-section>h2,body:not(.atom-home) .btwalg>h2{padding-bottom:16px;border-bottom:1px solid rgba(241,240,236,.16)}
+@media(max-width:760px){body:not(.atom-home) .section3:after,body:not(.atom-home) .sobreNos:after{top:82px;right:18px;font-size:7px;padding:8px 10px}body:not(.atom-home) .sobreNos .card img{height:190px!important}}
