@@ -136,3 +136,50 @@ html body>header nav a,html body>header .s1,html body>header nav button{min-heig
 html body>header nav a:hover,html body>header nav a.active,html body>header nav a[aria-current="page"],html body>header .s1:hover,html body>header .s1.active{background:rgba(82,106,141,.58)!important;border-color:rgba(241,240,236,.34)!important;color:#fff!important;transform:translateY(-2px)}
 html body button,html body .button,html body a.button,html body .btn,html body .standard-link,html body .divbttws a,html body .contact-button,html body .rail-control,html body .etapas-seta{border-radius:14px!important}
 @media(max-width:760px){html body>header,html body header.atom-site-header{min-height:64px!important;padding:8px 10px!important;gap:8px!important}html body>header nav ul{gap:4px!important}html body>header nav a,html body>header .s1{min-height:35px!important;padding:8px 10px!important;font-size:10px!important}}
+
+/* FINAL HEADER OVERRIDE — fixed on homepage and inner pages */
+html body.atom-home header.atom-site-header,
+html body header.atom-site-header,
+html body>header{
+ position:fixed!important;top:0!important;right:0!important;bottom:auto!important;left:0!important;
+ z-index:10000!important;width:100%!important;min-height:76px!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ padding:12px clamp(18px,5vw,72px)!important;gap:22px!important;
+ background:transparent!important;border:0!important;border-bottom:0!important;
+ box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+html body.atom-home header.atom-site-header{padding-right:clamp(18px,5vw,72px)!important}
+html body.atom-home header.atom-site-header:before,
+html body>header:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(12,16,24,.34),rgba(12,16,24,.08) 72%,transparent)}
+html body.atom-home header.atom-site-header nav a,
+html body>header nav a,html body>header .s1,html body>header nav button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:40px!important;padding:10px 14px!important;border-radius:999px!important;
+ background:rgba(20,26,36,.28)!important;border:1px solid rgba(241,240,236,.18)!important;
+ color:rgba(241,240,236,.88)!important;text-decoration:none!important;
+ -webkit-backdrop-filter:blur(18px) saturate(145%)!important;backdrop-filter:blur(18px) saturate(145%)!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.08)!important;
+ transition:background .35s cubic-bezier(.22,1,.36,1),border-color .35s cubic-bezier(.22,1,.36,1),color .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1)!important
+}
+html body.atom-home header.atom-site-header nav a:hover,
+html body.atom-home header.atom-site-header nav a.active,
+html body>header nav a:hover,html body>header nav a.active,
+html body>header nav a[aria-current="page"],html body>header .s1.active{
+ background:rgba(82,106,141,.58)!important;border-color:rgba(241,240,236,.4)!important;color:#fff!important;transform:translateY(-2px)!important
+}
+html body.atom-home main{padding-top:0!important}
+html body.atom-home .atom-hero{padding-top:76px}
+html body button,html body input[type=button],html body input[type=submit],
+html body .button,html body a.button,html body .btn,html body .standard-link,
+html body .divbttws a,html body .contact-button,html body .rail-control,
+html body .etapas-seta,html body .etapa-tab{border-radius:14px!important}
+@media(max-width:900px){
+ html body.atom-home header.atom-site-header,html body>header{gap:10px!important;padding:10px 14px!important}
+ html body.atom-home header.atom-site-header nav ul,html body>header nav ul{gap:4px!important}
+}
+@media(max-width:680px){
+ html body.atom-home header.atom-site-header,html body>header{min-height:62px!important;padding:8px 10px!important;gap:7px!important}
+ html body.atom-home header.atom-site-header nav,html body>header nav{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+ html body.atom-home header.atom-site-header nav ul,html body>header nav ul{flex-wrap:nowrap;justify-content:flex-start;width:max-content}
+ html body.atom-home header.atom-site-header nav a,html body>header nav a,html body>header .s1{min-height:35px!important;padding:8px 10px!important;font-size:10px!important}
+}
