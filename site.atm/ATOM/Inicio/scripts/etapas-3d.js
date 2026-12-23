@@ -3,30 +3,25 @@
         {
             title: "Entendimento da ideia",
             label: "DESCOBRIR",
-            label: "DESCOBRIR",
             description: "Alinhamos necessidades, objetivos e expectativas para compreender o que o site precisa alcançar."
         },
         {
             title: "Planejamento",
-            label: "PLANEJAR",
             label: "PLANEJAR",
             description: "Organizamos conteúdo, estrutura e funcionalidades antes de iniciar o desenvolvimento."
         },
         {
             title: "Design e desenvolvimento",
             label: "CONSTRUIR",
-            label: "CONSTRUIR",
             description: "Desenhamos a interface e desenvolvemos uma experiência responsiva para diferentes telas."
         },
         {
             title: "Testes e aperfeiçoamento",
             label: "VALIDAR",
-            label: "VALIDAR",
             description: "Verificamos o funcionamento, corrigimos problemas e refinamos os detalhes do projeto."
         },
         {
             title: "Entrega",
-            label: "ENTREGAR",
             label: "ENTREGAR",
             description: "Preparamos a versão final do site e orientamos os próximos passos para sua publicação."
         }
@@ -55,8 +50,6 @@
         tab.textContent = `0${index + 1}`;
         tab.setAttribute("data-label", stage.label);
         tab.setAttribute("aria-label", `Etapa ${index + 1}: ${stage.label.toLowerCase()}`);
-        tab.setAttribute("data-label", stage.label);
-        tab.setAttribute("aria-label", `Etapa ${index + 1}: ${stage.label.toLowerCase()}`);
         tab.addEventListener("click", () => selectStage(index));
         tabs.appendChild(tab);
     });
@@ -71,7 +64,6 @@
         badge.textContent = `ETAPA 0${activeIndex + 1}`;
         counter.textContent = `Etapa ${activeIndex + 1} de ${stages.length}`;
         panel.setAttribute("aria-labelledby", stageTabs[activeIndex].id);
-        panel.setAttribute("data-number", `0${activeIndex + 1}`);
         panel.setAttribute("data-number", `0${activeIndex + 1}`);
 
         stageTabs.forEach((tab, tabIndex) => {
