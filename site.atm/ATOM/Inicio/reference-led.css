@@ -167,3 +167,48 @@ body:not(.atom-home) .standard-link:hover{background:var(--atom-champagne);color
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Reliability and image-fit corrections */
+body.atom-home [data-reveal]{
+  opacity:1!important;transform:none!important;clip-path:none!important;
+  visibility:visible!important;
+}
+body.atom-home [data-reveal].is-revealed{
+  opacity:1!important;transform:none!important;clip-path:none!important;
+}
+body.atom-home .hero-copy,
+body.atom-home .hero-copy h1,
+body.atom-home .hero-copy p,
+body.atom-home .hero-copy .hero-actions{visibility:visible}
+body.atom-home.is-intro-pending .hero-copy>*{visibility:hidden}
+body.atom-home.is-intro-complete .hero-copy>*{visibility:visible;opacity:1}
+.sobreNos .divCards .card img{
+  display:block!important;width:min(100%,180px)!important;height:180px!important;
+  margin:0 auto 22px!important;padding:0!important;object-fit:contain!important;
+  object-position:center!important;border-radius:18px!important;
+  background:rgba(255,255,255,.035)!important;overflow:hidden;
+  filter:none!important;opacity:1!important;
+}
+.sobreNos .divCards .card{overflow:visible!important}
+.sobreNos .divCards .card img[src$="Web-Design-Icons.jpg"],
+.sobreNos .divCards .card img[src$="2.jpg"],
+.sobreNos .divCards .card img[src$="Web-Design-Icons3.jpg"]{object-fit:contain!important}
+.atom-brand img,.atom-site-header .atom-brand img,
+header>a>img[alt="Logotipo ATOM"]{
+  border-radius:14px!important;overflow:hidden;
+}
+@media(max-width:760px){
+  .sobreNos .divCards .card img{width:150px!important;height:150px!important;margin-bottom:18px!important}
+}
+
+html body:not(.atom-home) .sobreNos .divCards .card img{
+  width:min(100%,180px)!important;height:180px!important;object-fit:contain!important;
+  object-position:center!important;border-radius:18px!important;
+  margin:0 auto 22px!important;background:rgba(255,255,255,.035)!important;
+  filter:none!important;opacity:1!important;
+}
+html body:not(.atom-home) header>a img[alt="Logotipo ATOM"]{border-radius:14px!important}
+@media(max-width:760px){
+  html body:not(.atom-home) .sobreNos .divCards .card img{width:150px!important;height:150px!important}
+}
