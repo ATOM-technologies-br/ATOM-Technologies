@@ -51,3 +51,66 @@ html body header nav a[aria-current="page"] {
  html body header nav a, html body header .s1, html body header nav button { font-size:10px; padding:8px 9px; }
 }
 @media (prefers-reduced-motion:reduce) { html body header * { transition:none !important; } }
+
+
+/* ATOM DESIGN SYSTEM — navegação editorial */
+html { scroll-padding-top: 92px; }
+html body header,
+html body header.atom-header,
+html body header.atom-site-header {
+  min-height: 76px;
+  padding: 14px clamp(20px,5vw,76px) !important;
+  padding-right: 82px !important;
+  background: rgba(10,18,36,.78) !important;
+  border-bottom: 1px solid rgba(242,239,232,.09) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+  font-family: Inter,Arial,sans-serif !important;
+}
+html body header > a:first-child img { width: 42px !important; height: 42px !important; object-fit: contain; }
+html body header nav ul { gap: clamp(2px,.5vw,8px); }
+html body header nav a,
+html body header .s1,
+html body header nav button {
+  min-height: 38px;
+  padding: 9px clamp(8px,.95vw,14px) !important;
+  border: 1px solid transparent !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(242,239,232,.72) !important;
+  font: 500 12px/1.2 Inter,Arial,sans-serif !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  transition: color .35s cubic-bezier(.22,1,.36,1),border-color .35s cubic-bezier(.22,1,.36,1),background .35s cubic-bezier(.22,1,.36,1) !important;
+}
+html body header nav a:hover,
+html body header nav a.active,
+html body header .s1:hover,
+html body header .s1.active,
+html body header nav a[aria-current="page"] {
+  color: #F2EFE8 !important;
+  background: rgba(214,168,75,.08) !important;
+  border-color: rgba(214,168,75,.38) !important;
+  transform: none !important;
+}
+html body header atom-settings-link { position:absolute; right:clamp(12px,2vw,28px); top:50%; transform:translateY(-50%); }
+html body header.atom-settings-header { padding-right:82px !important; }
+html body header atom-settings-link a { color:#D6A84B !important; }
+html body header .brand { color:#F2EFE8 !important; font:600 20px "Space Grotesk",sans-serif !important; letter-spacing:-.06em; }
+@media(max-width:760px) {
+  html body header, html body header.atom-header, html body header.atom-site-header {
+    min-height:64px; flex-wrap:nowrap !important; gap:8px; padding:9px 58px 9px 12px !important;
+  }
+  html body header > a:first-child img { width:34px !important; height:34px !important; }
+  html body header nav { flex:1 1 auto; min-width:0; overflow-x:auto; scrollbar-width:none; }
+  html body header nav::-webkit-scrollbar { display:none; }
+  html body header nav ul { width:max-content; flex-wrap:nowrap !important; justify-content:flex-start; }
+  html body header nav a, html body header .s1 { min-height:36px; padding:8px 9px !important; font-size:10px !important; }
+  html body header atom-settings-link { right:9px; }
+  html body header.atom-settings-header { padding-right:54px !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  html body header *, html body header *::before, html body header *::after { transition:none !important; }
+}
