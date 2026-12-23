@@ -1,0 +1,26 @@
+/* ATOM — cinematic preloader + tactile interaction system */
+#atom-preloader{position:fixed;inset:0;z-index:1000000;display:grid;place-items:center;background:#0b0d11;color:#f1f0ec;opacity:1;visibility:visible;transition:opacity .75s cubic-bezier(.22,1,.36,1),visibility .75s;overflow:hidden}
+#atom-preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+#atom-preloader:before{content:"";position:absolute;width:min(78vw,760px);aspect-ratio:1;border:1px solid rgba(198,169,107,.12);border-radius:50%;box-shadow:0 0 100px rgba(82,106,141,.1),inset 0 0 90px rgba(82,106,141,.06)}
+#atom-preloader:after{content:"";position:absolute;width:min(52vw,500px);aspect-ratio:1;border:1px solid rgba(241,240,236,.07);border-radius:50%}
+.atom-loader-core{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:30px}
+.atom-loader-mark{position:relative;width:82px;height:82px;display:grid;place-items:center}
+.atom-loader-mark:before,.atom-loader-mark:after{content:"";position:absolute;inset:-13px;border:1px solid rgba(198,169,107,.62);border-radius:50%;transform:rotate(-28deg) scaleY(.42);animation:atom-loader-orbit 2.4s linear infinite}
+.atom-loader-mark:after{inset:-22px;border-color:rgba(82,106,141,.72);transform:rotate(58deg) scaleY(.35);animation-duration:3.2s;animation-direction:reverse}
+.atom-loader-mark img{width:62px;height:62px;object-fit:contain;position:relative;z-index:2;animation:atom-loader-pulse 1.8s ease-in-out infinite}
+.atom-loader-word{font:600 15px/1 "Space Grotesk",Inter,sans-serif;letter-spacing:.36em;margin-left:.36em}
+.atom-loader-bottom{position:absolute;z-index:1;left:clamp(22px,5vw,72px);right:clamp(22px,5vw,72px);bottom:clamp(24px,5vh,54px);display:flex;align-items:center;justify-content:space-between;gap:20px;color:rgba(241,240,236,.48);font:9px/1.5 "DM Mono",monospace;letter-spacing:.15em;text-transform:uppercase}
+.atom-loader-track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(241,240,236,.09)}
+.atom-loader-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#526a8d,#c6a96b);box-shadow:0 0 14px rgba(198,169,107,.5);transition:width .22s ease}
+@keyframes atom-loader-orbit{to{transform:rotate(332deg) scaleY(.42)}}
+@keyframes atom-loader-pulse{0%,100%{transform:scale(.94);filter:drop-shadow(0 0 0 rgba(198,169,107,0))}50%{transform:scale(1.04);filter:drop-shadow(0 0 16px rgba(198,169,107,.28))}}
+/* Button hover: controlled lift, light sweep and responsive icon */
+:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"],a.line-link,a.text-link){position:relative;isolation:isolate;transition:transform .42s cubic-bezier(.22,1,.36,1),background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .42s ease!important}
+:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"]):before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(112deg,transparent 20%,rgba(255,255,255,.14) 48%,transparent 72%);transform:translateX(-125%);transition:transform .72s cubic-bezier(.22,1,.36,1)}
+:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"]):hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.2),0 0 0 1px rgba(198,169,107,.12)}
+:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"]):hover:before{transform:translateX(125%)}
+:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit']):active{transform:translateY(-1px) scale(.985)}
+:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"],a.line-link,a.text-link) svg{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"],a.line-link,a.text-link):hover svg{transform:translate(3px,-2px)}
+@media(hover:none){:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"]):hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){#atom-preloader:before,#atom-preloader:after,.atom-loader-mark:before,.atom-loader-mark:after,.atom-loader-mark img{animation:none!important}#atom-preloader{transition:none!important}}
