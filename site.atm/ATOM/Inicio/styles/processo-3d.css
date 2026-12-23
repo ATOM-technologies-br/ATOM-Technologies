@@ -474,3 +474,46 @@
       background: linear-gradient(135deg, rgba(75,91,112,.88), rgba(25,35,49,.88)) !important;
     }
 }
+
+
+/* ATOM Web Solutions — interação de processo, sem efeitos decorativos */
+.etapas-lista { max-width:760px; gap:8px; }
+.etapa-tab {
+  min-height:42px; border:1px solid rgba(242,239,232,.18); border-radius:2px;
+  background:transparent; color:rgba(242,239,232,.62);
+  font:600 11px Inter,Arial,sans-serif; letter-spacing:.12em;
+  transition:color .45s cubic-bezier(.22,1,.36,1),background .45s cubic-bezier(.22,1,.36,1),border-color .45s cubic-bezier(.22,1,.36,1);
+}
+.etapa-tab:hover,.etapa-tab[aria-selected="true"] {
+  color:#0A1224; background:#D6A84B; border-color:#D6A84B; box-shadow:none;
+}
+.etapa-tab:focus-visible,.etapas-seta:focus-visible { outline:2px solid #D6A84B; outline-offset:3px; }
+.etapas-cena { padding:22px 0; }
+.etapa-painel {
+  min-height:260px; padding:clamp(24px,5vw,52px);
+  border:1px solid rgba(214,168,75,.34); border-radius:2px;
+  background:#101B35; color:#F2EFE8;
+  box-shadow:none; transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition:transform .5s cubic-bezier(.22,1,.36,1),border-color .5s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.etapa-painel.is-changing { animation:etapa-entrada .42s cubic-bezier(.22,1,.36,1) both; }
+.etapa-selo { border:1px solid rgba(214,168,75,.5); border-radius:2px; color:#D6A84B; font:600 10px Inter,sans-serif; letter-spacing:.15em; }
+.etapa-conteudo h3 { color:#F2EFE8; font:500 clamp(28px,4vw,44px)/1.05 "Space Grotesk",sans-serif; letter-spacing:-.055em; }
+.etapa-conteudo p { color:rgba(242,239,232,.68); font:400 14px/1.85 Inter,Arial,sans-serif; }
+.etapas-controles span { color:rgba(242,239,232,.55); font:11px Inter,sans-serif; }
+.etapas-seta {
+  min-width:100px; min-height:42px; border:1px solid rgba(242,239,232,.3);
+  border-radius:2px; background:transparent; color:#F2EFE8; font:500 11px Inter,sans-serif;
+  transition:background .4s cubic-bezier(.22,1,.36,1),border-color .4s cubic-bezier(.22,1,.36,1),color .4s cubic-bezier(.22,1,.36,1);
+}
+.etapas-seta:hover { background:#D6A84B; border-color:#D6A84B; color:#0A1224; }
+@media(max-width:640px) {
+  .etapas-lista { grid-template-columns:repeat(5,minmax(44px,1fr)); }
+  .etapa-tab { font-size:10px; padding:8px 5px; }
+  .etapa-painel { min-height:230px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .etapa-painel,.etapa-tab,.etapas-seta { transition:none !important; }
+  .etapa-painel.is-changing { animation:none !important; }
+}
