@@ -112,7 +112,7 @@
       const n=notes[active];
       stage.classList.add("is-changing");
       setTimeout(() => {
-        stage.dataset.paperTheme=n.theme;
+        stage.closest(".atom-paper-studio").dataset.paperTheme=n.theme;
         title.innerHTML=n.title; kicker.textContent=n.kicker; desc.textContent=n.description; foot.textContent=n.foot;
         count.textContent=String(active+1).padStart(2,"0")+" / 03";
         dots.forEach((d,i)=>d.classList.toggle("is-active",i===active));
