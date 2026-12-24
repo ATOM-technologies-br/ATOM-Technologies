@@ -104,3 +104,62 @@ body.atom-home .atom-short-about{grid-template-columns:1fr;gap:14px;padding:38px
 body.atom-home .web-entry-top,.web-entry-bottom{font-size:7px}
 body.atom-home .atom-web-entry{padding-top:75px;padding-bottom:75px}
 }
+
+/* Mobile layout and form containment correction */
+.atom-conversion,.atom-conversion *{box-sizing:border-box}
+.atom-conversion .conversion-order{min-width:0}
+.atom-conversion .order-form{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.atom-conversion .order-form>*{min-width:0;max-width:100%;box-sizing:border-box}
+.atom-conversion .order-form input,
+.atom-conversion .order-form select,
+.atom-conversion .order-form textarea{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;border-radius:2px}
+.atom-conversion .order-form textarea{min-height:120px}
+.atom-conversion .order-form .conversion-primary{width:100%;max-width:100%;box-sizing:border-box}
+.atom-conversion .atom-site-header{box-sizing:border-box;min-width:0}
+.atom-conversion .atom-site-header nav{min-width:0}
+.atom-conversion .atom-site-header nav ul{min-width:0}
+.atom-conversion .atom-site-header nav a.nav-order{white-space:nowrap}
+.atom-conversion .ui-icon,body .nav-order .ui-icon{width:14px;height:14px;flex:0 0 auto;vertical-align:middle}
+@media(max-width:560px){
+  html body header nav ul{max-width:none!important;overflow:visible!important}
+  html body header nav li:nth-child(3),html body header nav li:nth-child(4){display:none!important}
+  html body header nav li:last-child{display:list-item!important}
+  html body header nav a.nav-order{display:inline-flex!important;align-items:center;gap:5px;padding:0 9px!important;font-size:9px!important}
+  html body header{padding-left:12px!important;padding-right:12px!important;gap:7px!important}
+  .atom-conversion .conversion-order{padding-left:18px;padding-right:18px}
+  .atom-conversion .order-form{padding:18px}
+}
+/* About page — small, consistent illustrations and aligned editorial cards */
+html body:not(.atom-home) .sobreNos .divCards{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:16px!important;align-items:stretch!important;margin:54px auto 64px!important;
+}
+html body:not(.atom-home) .sobreNos .divCards .card{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  min-width:0!important;min-height:0!important;padding:24px!important;
+  border:1px solid rgba(241,240,236,.12)!important;border-radius:12px!important;
+  background:rgba(255,255,255,.035)!important;box-sizing:border-box!important;
+}
+html body:not(.atom-home) .sobreNos .divCards .card.branco{
+  background:rgba(255,255,255,.035)!important;color:#f1f0ec!important;
+}
+html body:not(.atom-home) .sobreNos .divCards .card img{
+  align-self:flex-start!important;width:56px!important;height:56px!important;
+  max-width:56px!important;max-height:56px!important;object-fit:contain!important;
+  object-position:center!important;margin:0 0 22px!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+}
+html body:not(.atom-home) .sobreNos .divCards .card h2{
+  width:100%;margin:0 0 12px!important;font:600 22px/1.15 "Space Grotesk",sans-serif!important;
+  text-align:left!important;
+}
+html body:not(.atom-home) .sobreNos .divCards .card p{
+  width:100%;margin:0!important;color:rgba(241,240,236,.64)!important;
+  font:13px/1.8 Inter,Arial,sans-serif!important;text-align:left!important;
+}
+@media(max-width:760px){
+ html body:not(.atom-home) .sobreNos .divCards{grid-template-columns:1fr!important;gap:12px!important;margin:38px auto 52px!important}
+ html body:not(.atom-home) .sobreNos .divCards .card{padding:22px!important}
+ html body:not(.atom-home) .sobreNos .divCards .card img{width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important;margin-bottom:16px!important}
+ html body:not(.atom-home) .sobreNos .divCards .card h2{font-size:20px!important}
+}
