@@ -60,3 +60,47 @@
 @media(max-width:900px){.conversion-hero-grid{grid-template-columns:1fr;gap:50px;margin-top:60px}.conversion-preview{justify-self:start;max-width:600px}.conversion-hero{padding-top:120px}.value-intro{grid-template-columns:1fr;gap:22px}.conversion-order{grid-template-columns:1fr}.order-note{margin-top:28px}}
 @media(max-width:680px){.atom-conversion .atom-site-header{padding:9px 12px!important;gap:8px}.atom-conversion .atom-brand img{width:30px;height:30px}.atom-conversion header nav{overflow-x:auto;max-width:calc(100vw - 112px)}.atom-conversion header nav ul{width:max-content}.atom-conversion header nav a{padding:0 9px;font-size:9px}.atom-conversion header nav a.nav-order{margin-left:2px;padding:0 10px}.conversion-hero{min-height:auto;padding:105px 22px 65px}.conversion-kicker,.conversion-section-label{font-size:7px}.conversion-hero-grid{margin-top:54px}.conversion-hero-copy h1{font-size:clamp(52px,14vw,74px)}.preview-body{min-height:290px;padding:17px}.preview-layout{margin-top:35px;max-width:75%}.preview-layout strong{font-size:34px}.conversion-value,.conversion-process{padding:72px 23px}.value-intro{margin:48px 0 35px}.value-list article{grid-template-columns:38px 1fr;gap:12px}.process-steps{grid-template-columns:1fr;gap:22px}.process-steps>div{padding:18px 0;border-bottom:1px solid rgba(241,240,236,.12)}.conversion-order{padding:76px 22px}.order-form{padding:20px}.conversion-footer{grid-template-columns:1fr;gap:12px;padding:28px 22px}.conversion-footer nav{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.conversion-primary,.preview-window{transition:none;transform:none}}
+
+/* Shared primary action in the fixed navigation */
+html body header nav a.nav-order{margin-left:8px!important;padding:0 17px!important;min-height:39px!important;background:#c6a96b!important;border-color:#c6a96b!important;color:#111318!important;font-weight:700!important}
+html body header nav a.nav-order:hover{background:#e0c58a!important;border-color:#e0c58a!important;color:#111318!important;transform:translateY(-2px)!important}
+/* Homepage: preserve the paper notes and the brand signature, remove the long tour */
+body.atom-home .atom-site-header nav ul{gap:3px!important}
+body.atom-home .atom-site-header nav a.nav-order{background:#c6a96b!important;color:#111318!important;border-color:#c6a96b!important}
+body.atom-home .atom-web-entry{padding:clamp(80px,10vw,145px) clamp(24px,9vw,135px);background:#f1f0ec;color:#111318}
+.web-entry-top,.web-entry-bottom{display:flex;justify-content:space-between;gap:18px;color:#666c73;font:9px "DM Mono",monospace;letter-spacing:.13em}
+.web-entry-main{display:grid;grid-template-columns:.9fr 1fr;align-items:center;gap:clamp(40px,8vw,120px);max-width:1200px;margin:72px auto}
+.web-entry-copy .eyebrow{color:#526a8d}
+.web-entry-copy h2{margin:24px 0;font:600 clamp(48px,6.5vw,86px)/.94 "Space Grotesk";letter-spacing:-.085em}
+.web-entry-copy h2 em{color:#526a8d;font-style:normal}
+.web-entry-copy>p:not(.eyebrow){max-width:430px;color:#626870;font-size:14px;line-height:1.85}
+.web-entry-copy .button{margin-top:20px;background:#526a8d;color:#fff!important}
+.web-entry-copy .button:hover{background:#c6a96b;color:#111318!important}
+.web-entry-visual{position:relative;padding:30px 20px 20px;background:radial-gradient(ellipse at 50% 45%,#d8d9d5,#f1f0ec 72%);min-height:420px;display:grid;place-items:center;overflow:hidden}
+.web-entry-visual:before,.web-entry-visual:after{content:"";position:absolute;width:78%;aspect-ratio:1;border:1px solid rgba(82,106,141,.2);border-radius:50%}
+.web-entry-visual:after{width:58%;border-color:rgba(198,169,107,.35)}
+.browser-frame{position:relative;z-index:1;width:min(100%,510px);background:#faf9f5;border:1px solid #c9c9c3;box-shadow:0 28px 55px rgba(17,19,24,.16);transform:rotate(-2deg)}
+.browser-top{height:32px;display:flex;align-items:center;gap:5px;padding:0 12px;border-bottom:1px solid #deded8;color:#82858a;font:7px "DM Mono"}
+.browser-top i{width:6px;height:6px;border-radius:50%;background:#a7a9a6}.browser-top span{margin-left:auto;letter-spacing:.12em}
+.browser-content{min-height:300px;padding:34px 30px;background:linear-gradient(115deg,#f8f7f1 0 62%,#e3e7e8 62%);color:#15181e;position:relative}
+.browser-sheet-top{display:flex;justify-content:space-between}
+.browser-content>span{font:8px "DM Mono";letter-spacing:.1em;color:#526a8d}
+.browser-content>strong{display:block;margin-top:34px;font:600 clamp(28px,3.3vw,43px)/.98 "Space Grotesk";letter-spacing:-.07em}
+.browser-lines{display:grid;gap:6px;width:52%;margin:18px 0}.browser-lines i{height:3px;background:#c9cbc7}.browser-lines i:last-child{width:66%}
+.browser-content>b{display:inline-block;margin-top:9px;padding:11px 14px;background:#526a8d;color:white;font:8px "DM Mono";letter-spacing:.1em}
+.visual-note{position:absolute;z-index:2;right:20px;bottom:15px;color:#777d83;font:8px "DM Mono";letter-spacing:.12em}
+.web-entry-bottom{padding-top:20px;border-top:1px solid rgba(17,19,24,.18)}
+.web-entry-bottom a{color:#526a8d;text-decoration:none;font-weight:600}
+body.atom-home .atom-short-about{display:grid;grid-template-columns:.8fr 1.3fr auto;align-items:center;gap:35px;padding:55px clamp(24px,9vw,135px);background:#e6e5df;color:#111318}
+.atom-short-about>span{font:8px "DM Mono";letter-spacing:.1em;color:#777b80}
+.atom-short-about p{max-width:520px;margin:0;font:500 clamp(16px,2vw,22px)/1.45 "Space Grotesk"}
+.atom-short-about a{color:#526a8d;text-decoration:none;font-size:11px;font-weight:700;white-space:nowrap}
+@media(max-width:760px){
+html body header nav a.nav-order{padding:0 10px!important;font-size:9px!important;margin-left:2px!important}
+body.atom-home .web-entry-main{grid-template-columns:1fr;gap:35px;margin:48px auto}
+body.atom-home .web-entry-visual{min-height:330px}
+body.atom-home .browser-content{min-height:245px;padding:25px 20px}
+body.atom-home .atom-short-about{grid-template-columns:1fr;gap:14px;padding:38px 24px}
+body.atom-home .web-entry-top,.web-entry-bottom{font-size:7px}
+body.atom-home .atom-web-entry{padding-top:75px;padding-bottom:75px}
+}
