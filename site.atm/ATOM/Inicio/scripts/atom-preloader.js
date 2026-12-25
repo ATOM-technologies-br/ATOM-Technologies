@@ -22,5 +22,5 @@ const move=e=>{if(!dragging||opening)return;const upward=Math.max(0,startY-e.cli
 const up=()=>{if(!dragging||opening)return;dragging=false;if(value>=.58)finish();else setProgress(0)};
 stage.addEventListener("pointerdown",down);stage.addEventListener("pointermove",move);stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
 stage.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setProgress(1);finish()}});
-stage.addEventListener("click",()=>{if(!opening&&value===0){setProgress(1);finish()}});
+
 })();
