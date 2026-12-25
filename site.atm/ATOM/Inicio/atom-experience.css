@@ -24,3 +24,34 @@
 :is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"],a.line-link,a.text-link):hover svg{transform:translate(3px,-2px)}
 @media(hover:none){:is(a.button,a.standard-link,a.btt3,a.btt4,a.contact-button,a.etapas-seta,button[type="submit"]):hover{transform:none;box-shadow:none}}
 @media(prefers-reduced-motion:reduce){#atom-preloader:before,#atom-preloader:after,.atom-loader-mark:before,.atom-loader-mark:after,.atom-loader-mark img{animation:none!important}#atom-preloader{transition:none!important}}
+
+
+/* ATOM — draggable laptop entrance */
+#atom-preloader.atom-entry{background:radial-gradient(ellipse at 50% 42%,#18202d 0%,#0b0d11 58%,#07080a 100%);touch-action:none;user-select:none}
+#atom-preloader.atom-entry:before{width:min(88vw,900px);border-color:rgba(198,169,107,.09);box-shadow:0 0 140px rgba(82,106,141,.16),inset 0 0 110px rgba(82,106,141,.08)}
+#atom-preloader.atom-entry:after{width:min(62vw,620px);border-color:rgba(241,240,236,.045)}
+.atom-entry-stage{position:relative;z-index:2;width:min(78vw,680px);height:min(65vh,470px);min-height:300px;display:grid;place-items:center;perspective:1400px;cursor:grab;outline:none;touch-action:none}
+.atom-entry-stage:active{cursor:grabbing}
+.atom-entry-laptop{--drag:0;position:relative;width:min(68vw,520px);height:310px;transform-style:preserve-3d;transform:translate3d(0,calc(var(--drag)*-30px),0) rotateX(calc(12deg - var(--drag)*12deg)) rotateY(calc(-13deg + var(--drag)*13deg)) scale(calc(.82 + var(--drag)*.2));transition:transform .12s linear;filter:drop-shadow(0 36px 30px rgba(0,0,0,.42))}
+.atom-entry-lid{position:absolute;left:8%;top:0;width:84%;height:82%;transform-origin:50% 100%;transform:rotateX(0deg) translateZ(9px);border:1px solid rgba(198,169,107,.48);border-radius:17px 17px 8px 8px;background:linear-gradient(145deg,#252c36,#10141b 62%,#090b10);box-shadow:inset 0 0 0 5px rgba(255,255,255,.025),inset 0 0 35px rgba(82,106,141,.15);display:grid;place-items:center;backface-visibility:visible}
+.atom-entry-lid:before{content:"";position:absolute;inset:9px;border:1px solid rgba(255,255,255,.055);border-radius:10px}
+.atom-entry-logo{width:76px;height:76px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 0 20px rgba(198,169,107,.23));}
+.atom-entry-lid:after{content:"ATOM";position:absolute;bottom:22px;font:500 9px/1 "DM Mono",monospace;letter-spacing:.42em;color:rgba(241,240,236,.38);margin-left:.42em}
+.atom-entry-base{position:absolute;left:0;top:79%;width:100%;height:17%;transform:rotateX(68deg) translateZ(2px);transform-origin:50% 0;border:1px solid rgba(198,169,107,.4);border-radius:4px 4px 18px 18px;background:linear-gradient(180deg,#aeb3ba 0%,#424a55 10%,#171c24 35%,#090b0f 100%);box-shadow:inset 0 2px 3px rgba(255,255,255,.35)}
+.atom-entry-base:before{content:"";position:absolute;left:38%;top:5px;width:24%;height:12px;border-radius:0 0 8px 8px;background:linear-gradient(180deg,#69717c,#242a33);border:1px solid rgba(255,255,255,.12)}
+.atom-entry-base:after{content:"";position:absolute;left:4%;right:4%;bottom:5px;height:2px;background:rgba(255,255,255,.13);border-radius:50%}
+.atom-entry-hinge{position:absolute;left:10%;top:78%;width:80%;height:7px;background:linear-gradient(90deg,#555e69,#b8bec4,#515a65);border-radius:50%;transform:translateZ(1px)}
+.atom-entry-instruction{position:absolute;left:0;right:0;bottom:4px;display:flex;flex-direction:column;align-items:center;gap:12px;color:#f1f0ec;text-align:center}
+.atom-entry-instruction strong{font:500 11px/1.4 "DM Mono",monospace;letter-spacing:.22em}
+.atom-entry-instruction span{font:10px/1.5 Inter,sans-serif;color:rgba(241,240,236,.48)}
+.atom-entry-progress{width:112px;height:2px;background:rgba(241,240,236,.15);overflow:hidden}
+.atom-entry-progress i{display:block;width:0;height:100%;background:#c6a96b;box-shadow:0 0 12px #c6a96b}
+#atom-preloader.is-opening .atom-entry-laptop{animation:atom-laptop-open 1.05s cubic-bezier(.2,.8,.2,1) forwards}
+#atom-preloader.is-opening .atom-entry-lid{animation:atom-lid-open .85s cubic-bezier(.2,.8,.2,1) forwards}
+#atom-preloader.is-opening .atom-entry-instruction{opacity:0;transition:opacity .2s}
+#atom-preloader.is-opening{opacity:0;visibility:hidden;transition:opacity .9s ease .45s,visibility .9s ease .45s}
+#atom-preloader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes atom-lid-open{to{transform:rotateX(-152deg) translateZ(8px)}}
+@keyframes atom-laptop-open{0%{transform:translate3d(0,-30px,0) rotateX(0) rotateY(0) scale(1)}65%{transform:translate3d(0,-75px,0) rotateX(0) rotateY(0) scale(1.35)}100%{transform:translate3d(0,-115px,0) rotateX(0) rotateY(0) scale(1.9)}}
+@media(max-width:600px){.atom-entry-stage{width:94vw;height:58vh;min-height:270px}.atom-entry-laptop{width:86vw;height:240px}.atom-entry-logo{width:62px;height:62px}.atom-entry-instruction{bottom:0}}
+@media(prefers-reduced-motion:reduce){#atom-preloader.is-opening .atom-entry-laptop,#atom-preloader.is-opening .atom-entry-lid{animation-duration:.01ms}}
