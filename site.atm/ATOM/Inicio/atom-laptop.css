@@ -6,3 +6,6 @@
 @media(max-width:900px){.atom-hero .hero-object{left:48%!important;top:56%!important;width:66vw!important;height:68vw!important}}
 @media(max-width:720px){.atom-hero{min-height:900px!important;height:auto!important;padding-bottom:340px!important}.atom-hero .hero-copy{top:32%!important;width:88%!important}.atom-hero .hero-object{left:8%!important;top:auto!important;bottom:40px!important;width:90vw!important;height:360px!important}.atom-hero .hero-side{display:none!important}.atom-hero .hero-bottomline{bottom:14px!important}}
 @media(prefers-reduced-motion:reduce){.atom-hero .hero-object{transform:none!important}}
+
+/* Final brand interaction colors — remove inherited electric-blue hover */
+body.atom-home .atom-site-header nav a:hover,body.atom-home .atom-site-header nav a.active{color:#F1F0EC!important;background:rgba(82,106,141,.2)!important;border-color:rgba(198,169,107,.42)!important}
