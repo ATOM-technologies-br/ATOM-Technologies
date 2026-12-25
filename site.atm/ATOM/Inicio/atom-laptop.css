@@ -16,3 +16,7 @@ body.atom-home .atom-site-header nav a:hover,body.atom-home .atom-site-header na
 .atom-hero .orbit-fallback .fallback-core{position:relative;width:min(66%,420px);height:46%;border:8px solid #737d8d;border-bottom-width:13px;border-radius:9px;background:linear-gradient(145deg,#111923,#253247);box-shadow:0 22px 60px rgba(0,0,0,.45),inset 0 0 32px rgba(82,106,141,.24);transform:perspective(900px) rotateY(-12deg) rotateX(4deg)}
 .atom-hero .orbit-fallback .fallback-core:before{content:"";position:absolute;left:-12%;right:-12%;height:16px;bottom:-29px;background:linear-gradient(#aab1bb,#555d69);border-radius:2px 2px 12px 12px;transform:perspective(300px) rotateX(18deg)}
 .atom-hero .orbit-fallback .fallback-core:after{content:"ATOM.";position:absolute;inset:0;display:grid;place-items:center;color:#c6a96b;font:700 clamp(24px,4vw,48px) "Space Grotesk";letter-spacing:-.08em}
+
+body.atom-home .atom-short-about{grid-template-columns:.75fr 1.1fr 1fr auto!important;align-items:center!important}
+body.atom-home .atom-about-image{display:block;width:100%;height:142px;object-fit:cover;object-position:center 45%;filter:grayscale(.65) contrast(1.08);opacity:.82;border:1px solid rgba(17,19,24,.18)}
+@media(max-width:760px){body.atom-home .atom-short-about{grid-template-columns:1fr!important}body.atom-home .atom-about-image{height:180px}}
