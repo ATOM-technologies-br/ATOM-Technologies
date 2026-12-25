@@ -43,5 +43,5 @@
  scroll();if(fallback)fallback.style.display="none";if(reduced){targetOpen=1.05;invalidate()}else{targetOpen=0;invalidate();setTimeout(()=>{targetOpen=.92;invalidate()},420)}
  addEventListener("pagehide",()=>{io.disconnect();ro.disconnect();renderer.dispose();texture.dispose()},{once:true});
  };
- if("IntersectionObserver" in window){const loader=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loader.disconnect();boot()}},{rootMargin:"300px 0px"});loader.observe(host)}else{boot()}
+ if("IntersectionObserver" in window){const loader=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loader.disconnect();boot().catch(()=>{canvas.hidden=true;if(fallback)fallback.style.display="grid"})}},{rootMargin:"300px 0px"});loader.observe(host)}else{boot().catch(()=>{canvas.hidden=true;if(fallback)fallback.style.display="grid"})}
 })();
