@@ -57,10 +57,10 @@
 <section class="conversion-order" id="pedido">
 <div class="order-copy"><p class="eyebrow"><span class="eyebrow-line"></span> VAMOS COMEÇAR</p><h2>Conte sua ideia.<br><em>A gente dá forma.</em></h2><p>Preencha o essencial. Seu aplicativo de e-mail abrirá com as informações organizadas para enviar à ATOM.</p><div class="order-note"><span>ATOM WEB SOLUTIONS</span><strong>BEYOND IDEAS. INTO INNOVATION.</strong></div></div>
 <form class="order-form" id="site-request-form">
-<label for="client-name">Seu nome</label><input id="client-name" name="nome" autocomplete="name" required placeholder="Como podemos chamar você?">
-<label for="client-email">Seu e-mail</label><input id="client-email" name="email" type="email" autocomplete="email" required placeholder="voce@email.com">
+<label for="client-name">Seu nome</label><input id="client-name" name="nome" autocomplete="name" maxlength="100" required placeholder="Como podemos chamar você?">
+<label for="client-email">Seu e-mail</label><input id="client-email" name="email" type="email" autocomplete="email" maxlength="100" required placeholder="voce@email.com">
 <label for="site-type">Que tipo de site você procura?</label><select id="site-type" name="tipo" required><option value="">Selecione uma opção</option><option>Site para empresa ou negócio</option><option>Landing page para divulgar um serviço</option><option>Portfólio profissional</option><option>Loja virtual</option><option>Ainda não sei — quero conversar</option></select>
-<label for="site-goal">O que você gostaria que o site fizesse?</label><textarea id="site-goal" name="objetivo" rows="4" placeholder="Conte um pouco sobre sua ideia (opcional)."></textarea>
+<label for="site-goal">O que você gostaria que o site fizesse?</label><textarea id="site-goal" name="objetivo" rows="4" maxlength="100" placeholder="Conte um pouco sobre sua ideia (opcional)."></textarea>
 <button class="conversion-primary" type="submit">Preparar solicitação <span aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></span></button>
 <p class="form-privacy">Seus dados serão usados apenas para iniciar o contato sobre este projeto.</p><p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
 </form>
