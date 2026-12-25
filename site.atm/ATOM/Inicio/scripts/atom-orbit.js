@@ -1,7 +1,8 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 (() => {
  const host=document.getElementById("hero-object"),canvas=document.getElementById("atom-orbit-canvas"),fallback=host?.querySelector(".orbit-fallback");
  if(!host||!canvas)return;
+ const boot=async()=>{
+ const THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches,compact=matchMedia("(max-width:720px)").matches;
  let renderer;try{renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:!compact,powerPreference:"low-power"})}catch{canvas.hidden=true;if(fallback)fallback.style.display="grid";return}
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,compact?1.15:1.6));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
@@ -41,4 +42,6 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
  document.addEventListener("visibilitychange",()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}else invalidate()});
  scroll();if(fallback)fallback.style.display="none";if(reduced){targetOpen=1.05;invalidate()}else{targetOpen=0;invalidate();setTimeout(()=>{targetOpen=.92;invalidate()},420)}
  addEventListener("pagehide",()=>{io.disconnect();ro.disconnect();renderer.dispose();texture.dispose()},{once:true});
+ };
+ if("IntersectionObserver" in window){const loader=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){loader.disconnect();boot()}},{rootMargin:"300px 0px"});loader.observe(host)}else{boot()}
 })();
